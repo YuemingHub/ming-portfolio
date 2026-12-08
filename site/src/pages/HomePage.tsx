@@ -87,7 +87,7 @@ export function HomePage() {
           <div className="hero-copy">
             <p className="kicker">
               <span>YUE MING ECOSYSTEM</span>
-              <span>体系可视化 · 2026.11</span>
+              <span>个人体系作品集 · 2026.11</span>
             </p>
             <h1 className="hero-title">
               让生命与世界
@@ -95,7 +95,10 @@ export function HomePage() {
               更好地连接<span className="title-dot">。</span>
             </h1>
             <p className="hero-lede">
-              从家庭、个人到世界，从专业经验到人工智能，我们正在建设一套让知识、技术、专业服务与真实生活相互连接的体系。
+              我想做成的一件事：让普通人花最小的成本，借到世界上已经存在的优秀 AI 能力，把自己生活里真想做的事做完。
+            </p>
+            <p className="hero-owner">
+              <strong>我是月明（Ming）</strong>。在家庭教育一线做了很多年，也是一个没学过计算机、却在做 AI 产品的人。我不从技术开始，我从一个人、一个家庭、一件确实要做完的事开始。
             </p>
             <div className="hero-actions">
               <Link to="/ecosystem" className="btn btn-primary">
@@ -105,8 +108,8 @@ export function HomePage() {
                 查看项目状态与证据 <Arrow />
               </Link>
             </div>
-            <p className="hero-note">
-              我们不希望再制造一个孤立的 AI 工具。我们希望把已经存在的知识、经验、技术、专业服务与真实需求连接起来，让它们在现实生活中发生作用，并根据真实反馈不断改进。
+            <p className="hero-coop">
+              想合作？<Link to="/cooperation">看合作方式</Link>
             </p>
           </div>
           <div className="hero-atlas">

@@ -896,14 +896,33 @@ body.menu-open {
   margin-top: 32px;
 }
 
-.hero-note {
-  margin-top: 34px;
-  max-width: 60ch;
+.hero-owner {
+  margin-top: 26px;
+  max-width: 62ch;
   padding-left: 16px;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--ink);
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+.hero-owner strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-coop {
+  margin-top: 14px;
   font-size: 12px;
-  line-height: 1.8;
   color: var(--ink-faint);
+}
+
+.hero-coop a {
+  border-bottom: 1px solid currentColor;
+}
+
+.hero-coop a:hover {
+  color: var(--accent);
 }
 
 .hero-facts {
@@ -1047,6 +1066,32 @@ body.menu-open {
 
 .atlas-foot a:hover {
   color: var(--accent);
+}
+
+@media (max-width: 620px) {
+  .atlas-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    row-gap: 6px;
+  }
+
+  .atlas-row .atlas-index {
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 2px;
+  }
+
+  .atlas-row .atlas-content,
+  .atlas-row .atlas-dots {
+    grid-column: 2;
+  }
+
+  .atlas-row .atlas-dots {
+    grid-row: 2;
+  }
+
+  .atlas-dots small {
+    white-space: normal;
+  }
 }
 
 /* ————————————————————————————————————————————————
