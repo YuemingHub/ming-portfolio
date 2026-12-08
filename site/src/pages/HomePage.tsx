@@ -98,7 +98,7 @@ export function HomePage() {
               我想做成的一件事：让普通人花最小的成本，借到世界上已经存在的优秀 AI 能力，把自己生活里真想做的事做完。
             </p>
             <p className="hero-owner">
-              <strong>我是月明（Ming）</strong>。在家庭教育一线做了很多年，也是一个没学过计算机、却在做 AI 产品的人。我不从技术开始，我从一个人、一个家庭、一件确实要做完的事开始。
+              <strong>我是月明（Ming）</strong>，在家庭教育一线做了很多年，也是一个没学过计算机、却在做 AI 产品的人。我不从技术开始，我从一个人、一个家庭、一件确实要做完的事开始。
             </p>
             <div className="hero-actions">
               <Link to="/ecosystem" className="btn btn-primary">
