@@ -10,6 +10,7 @@ const SPACES = [
     index: "01",
     name: "Family Space",
     cn: "家庭空间",
+    en: "YMAI.LOVE",
     title: "家庭不只是被管理的对象，而是一个需要被理解、支持、共同成长的真实生活空间。",
     body: "一家人每天真的发生的事，开心的、普通的、难一点的，都可以放进来。重要的事会被记住，理解错了也可以随时纠正。",
     tags: ["今天", "我家", "回望", "我的"],
@@ -29,6 +30,7 @@ const SPACES = [
     index: "02",
     name: "Self Space",
     cn: "自我空间",
+    en: "YMAI.ME / GUI",
     title: "每个人都需要一个能够整理自己、理解经历、保存经验、持续认识自己的空间。",
     body: "不是一个什么都能答的 AI，也不是心理咨询网站。你说，它回应；它把你说的话放回你面前，最后怎么解释，还是你说了算。",
     tags: ["说出来", "留下", "回来"],
@@ -48,6 +50,7 @@ const SPACES = [
     index: "03",
     name: "World Space",
     cn: "世界空间",
+    en: "YMAI.FUN",
     title: "让普通人和孩子有机会理解 AI，学习使用 AI，连接外部知识、工具与真实世界。",
     body: "不要求从零创造工具。选一件你真想做的事，马上开始；每件事都替你选好了工具和第一步，照着做就行。",
     tags: ["7 个目标", "三步上手", "现实结果"],
@@ -64,7 +67,22 @@ const SPACES = [
   },
 ];
 
-const HIGHLIGHTS = ["family-space", "self-space", "world-space", "family-service-os", "expert-os"];
+const CHAIN_STEPS = [
+  { no: "01", title: "真实问题", evidence: "家庭现场 · 家长原话" },
+  { no: "02", title: "专业研究", evidence: "LRDF · 书稿" },
+  { no: "03", title: "知识加工", evidence: "MKI" },
+  { no: "04", title: "技术与产品", evidence: "Family Space · Agent Space" },
+  { no: "05", title: "现实使用", evidence: "ymai.love · ymai.me/gui · ymai.fun" },
+  { no: "06", title: "按反馈改进", evidence: "证据页 · 每条记录注日期" },
+];
+
+const SYSTEM_TILES: { no: string; name: string; line: string; status: Status; to: string }[] = [
+  { no: "R", name: "LRDF 理论", line: "三大任务、9 个工作概念、19 条命题；是正在发展的框架，不是已证实的结论。", status: "RESEARCH", to: "/expert-and-research" },
+  { no: "B", name: "书稿《先看清，再伸手》", line: "四部十一章及结语；完整的作者审阅稿，未出版，终审与独立专业审查未完成。", status: "RESEARCH", to: "/expert-and-research" },
+  { no: "M", name: "MKI 知识加工", line: "把资料消化成可检查、可追溯的知识；获授权的真实读取与公众可用性还没验证。", status: "VALIDATION", to: "/expert-and-research" },
+  { no: "F", name: "Family Service OS", line: "咨询、课程、导师协作与复盘串成一条服务；模拟数据跑通，未上线。", status: "CODE_ACCEPTED", to: "/institution" },
+  { no: "E", name: "Yueming Expert OS", line: "把专业判断做成可检查、可修正的辅助；同行能否独立上手仍在验证。", status: "VALIDATION", to: "/expert-and-research" },
+];
 
 const STATUS_NOTES: Record<Status, string> = {
   LIVE_VERIFIED: "公开入口可访问",
@@ -82,30 +100,27 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="kicker">
-              <span>YUE MING ECOSYSTEM</span>
+      <section className="hero hero-ink">
+        <div className="shell hero-person">
+          <div className="hero-main">
+            <p className="hero-kicker">
+              <span>YUE MING · 家庭生命成长</span>
               <span>个人体系作品集 · 2026.11</span>
             </p>
-            <h1 className="hero-title">
-              让生命与世界
-              <br />
-              更好地连接<span className="title-dot">。</span>
+            <h1 className="hero-name">
+              <span className="hero-name-cn">月明</span>
+              <span className="hero-name-role">｜家庭生命成长</span>
             </h1>
-            <p className="hero-lede">
-              我想做成的一件事：让普通人花最小的成本，借到世界上已经存在的优秀 AI 能力，把自己生活里真想做的事做完。
-            </p>
-            <p className="hero-owner">
-              <strong>我是月明（Ming）</strong>，在家庭教育一线做了很多年，也是一个没学过计算机、却在做 AI 产品的人。我不从技术开始，我从一个人、一个家庭、一件确实要做完的事开始。
+            <p className="hero-claim">从家庭现场出发：做研究、做知识、做产品。</p>
+            <p className="hero-quote">
+              我是月明（Ming），在家庭教育一线做了很多年，也是一个没学过计算机、却在做 AI 产品的人。我不从技术开始，我从一个人、一个家庭、一件确实要做完的事开始。
             </p>
             <div className="hero-actions">
-              <Link to="/ecosystem" className="btn btn-primary">
-                看懂整个体系 <Arrow />
-              </Link>
+              <a href="#work" className="btn btn-primary">
+                看真实工作 <Arrow />
+              </a>
               <Link to="/evidence" className="btn btn-ghost">
-                查看项目状态与证据 <Arrow />
+                项目状态与证据 <Arrow />
               </Link>
             </div>
             <p className="hero-coop">
@@ -125,57 +140,49 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section section-why">
+      <section className="section chain-band" aria-label="工作路径">
         <div className="shell">
-          <SectionHeading
-            index="01"
-            kicker="WHY THIS EXISTS"
-            title={<>世界已经拥有很多知识和技术，<br className="wide-break" />但它们还没有真正进入每个人的生活。</>}
-          />
-          <div className="why-grid">
-            <div className="why-copy">
-              <p>家庭遇到问题时，往往不知道如何理解和行动。</p>
-              <p>专业工作者拥有经验，却很难把经验稳定地传递给其他人。</p>
-              <p>家庭教育机构积累了课程、导师和咨询经验，却不一定拥有能够持续运行的服务体系。</p>
-              <p>普通人面对越来越多的 AI 工具，也不一定知道如何把它们转化为自己的能力。</p>
-            </div>
-            <div className="why-note">
-              <p className="note-kicker">我们真正要解决的</p>
-              <p className="note-large">不是单一工具问题，而是人与知识、技术、专业服务和现实资源之间的连接问题。</p>
-              <div className="note-lines">
-                <span>不是再造一个聊天窗口</span>
-                <span>不是把所有产品合并成一个系统</span>
-                <span>不是把概念关系画成已实现的数据流</span>
-              </div>
-            </div>
+          <div className="chain-head">
+            <p className="chain-kicker">这几个项目不是六个产品，是一条路径</p>
+            <h2 className="chain-title">真实问题 → 专业研究 → 知识加工 → 技术与产品 → 现实使用 → 按反馈改进</h2>
+          </div>
+          <div className="chain-track">
+            {CHAIN_STEPS.map((step) => (
+              <article className="chain-step" key={step.no}>
+                <span className="chain-no">{step.no}</span>
+                <b>{step.title}</b>
+                <small>{step.evidence}</small>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-spaces">
+      <section className="section section-work" id="work">
         <div className="shell">
           <SectionHeading
-            index="02"
-            kicker="THREE LIFE SPACES"
-            title={<>从三个不同的生活空间出发。</>}
-            lede="它们不是三个孤立的 AI 聊天窗口，而是面向不同生活场景的入口。三个空间目前各自独立，没有统一登录、共享数据或共享记忆。"
+            index="01"
+            kicker="REAL WORK"
+            title={<>已经在真实生活里运行的事。</>}
+            lede="三个空间各自独立，没有统一登录、共享数据或共享记忆；每一张都是公开首页实拍。"
           />
-          <div className="space-cards">
+          <div className="work-list">
             {SPACES.map((space) => (
-              <article className={`space-card space-card-${space.id}`} key={space.id}>
-                <div className="space-card-head">
-                  <span className="space-index">{space.index}</span>
-                  <StatusPill status={space.status} compact />
-                </div>
-                <div className="space-visual">{space.visual}</div>
-                <div className="space-body">
-                  <p className="space-name">{space.name} <span>{space.cn}</span></p>
-                  <h3>{space.title}</h3>
-                  <p>{space.body}</p>
+              <article className="work-row" key={space.id}>
+                <div className="work-media">{space.visual}</div>
+                <div className="work-copy">
+                  <p className="work-index">
+                    <span>{space.index}</span>
+                    {space.en} · {space.cn}
+                  </p>
+                  <h3>{space.name}</h3>
+                  <p className="work-title">{space.title}</p>
+                  <p className="work-body">{space.body}</p>
                   <ul className="tag-list" aria-label={`${space.name} 关键入口`}>
                     {space.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
-                  <div className="space-links">
+                  <div className="work-links">
+                    <StatusPill status={space.status} compact />
                     <ArrowLink to={`/spaces#${space.id}`}>看它如何工作</ArrowLink>
                     <ArrowLink to={space.url} external>打开实时页面</ArrowLink>
                   </div>
@@ -183,84 +190,32 @@ export function HomePage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className="section section-professional">
-        <div className="shell">
-          <SectionHeading
-            index="03"
-            kicker="PROFESSIONAL SYSTEMS"
-            title={<>让专业经验，<br />不再只停留在某一个人的头脑里。</>}
-            lede="一套面向机构，一套面向专业工作者。两者都还在建设或验证阶段。"
-          />
-          <div className="system-rows">
-            <article className="system-row">
-              <div className="system-row-title">
-                <span className="system-index">B / 01</span>
-                <h3>Family Service OS</h3>
-                <p>面向机构 · 服务管理系统</p>
-              </div>
-              <div className="system-row-body">
-                <p>让机构的咨询、课程、导师协作、家庭跟进和服务复盘串成一条能一直走下去的服务。V0 只做三块：咨询师的家庭工作台、主管看今天谁需要介入、经营者看整体服务状况。</p>
-                <ul className="inline-facts">
-                  <li>用模拟数据跑通</li>
-                  <li>还没上线</li>
-                  <li>真实数据还没接</li>
-                </ul>
-              </div>
-              <div className="system-row-aside">
-                <StatusPill status="CODE_ACCEPTED" />
-                <ArrowLink to="/institution">看机构服务</ArrowLink>
-              </div>
-            </article>
-
-            <article className="system-row">
-              <div className="system-row-title">
-                <span className="system-index">B / 02</span>
-                <h3>Yueming Expert OS</h3>
-                <p>面向专业工作者 · 判断辅助系统</p>
-              </div>
-              <div className="system-row-body">
-                <p>将专业知识、经验和判断方法转化为可检查、可修正的辅助能力。它辅助专业工作者，而不是替代专业责任；安全、别人能不能重复、同行能不能上手，这几件事还在验证。</p>
-                <ul className="inline-facts">
-                  <li>15 类场景库</li>
-                  <li>F01–F05 五项检查</li>
-                  <li>仍有未关闭问题</li>
-                </ul>
-              </div>
-              <div className="system-row-aside">
-                <StatusPill status="VALIDATION" />
-                <ArrowLink to="/expert-and-research#expert-os">看专业与研究</ArrowLink>
-              </div>
-            </article>
+          <div className="work-subhead">
+            <SectionHeading
+              index="02"
+              kicker="RESEARCH & SYSTEMS"
+              title={<>研究还在走，系统还在验证。</>}
+              lede="没有公开界面的，不假装有；状态与限制写在每条记录里。"
+            />
           </div>
-        </div>
-      </section>
-
-      <section className="section section-agent">
-        <div className="shell agent-band">
-          <div className="agent-band-copy">
-            <p className="section-kicker"><span className="section-index">04</span>AGENT SPACE</p>
-            <h2>不只是使用 AI，<br />而是让 AI 与人的真实目标持续发生作用。</h2>
-            <p>不要求每个人成为技术专家，也不要求每个人从零创造工具。让人能够借用已有的 AI、技术、知识、工具与资源，围绕自己的真实目标进行连接、协作和创造。</p>
-            <ArrowLink to="/agent-space" className="on-dark">了解 Agent Space</ArrowLink>
-          </div>
-          <div className="agent-chain" aria-label="Agent Space 连接通道">
-            {["人", "AI", "工具", "知识", "技术", "现实资源", "世界变化"].map((word, index) => (
-              <span key={word} className="agent-chain-item">
-                {word}
-                {index < 6 && <i aria-hidden="true">↔</i>}
-              </span>
+          <nav className="tile-grid" aria-label="研究与系统">
+            {SYSTEM_TILES.map((tile) => (
+              <Link key={tile.name} to={tile.to} className="tile">
+                <span className="tile-no">{tile.no}</span>
+                <h3>{tile.name}</h3>
+                <p>{tile.line}</p>
+                <span className="tile-status">{tile.status}</span>
+              </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </section>
 
       <section className="section section-progress">
         <div className="shell">
           <SectionHeading
-            index="05"
+            index="03"
             kicker="REAL PROGRESS"
             title={<>已经做出的，和仍在验证的。</>}
             lede="每一项都对应证据页里的一条记录：面向谁、已经完成什么、现在处于哪一步、哪天核对、还有什么限制。"
@@ -279,7 +234,7 @@ export function HomePage() {
             合计 {PROJECT_COUNT} 条项目记录；每条只算一个状态，不重复相加。
           </p>
           <div className="highlight-list">
-            {HIGHLIGHTS.map((id) => {
+            {["family-space", "self-space", "world-space", "family-service-os", "expert-os"].map((id) => {
               const project = PROJECTS.find((item) => item.id === id);
               if (!project) return null;
               return (
@@ -306,7 +261,7 @@ export function HomePage() {
         <div className="shell">
           <div className="cooperation-panel">
             <div>
-              <p className="section-kicker"><span className="section-index">06</span>COOPERATION</p>
+              <p className="section-kicker"><span className="section-index">04</span>COOPERATION</p>
               <h2>如果你也在解决真实问题，<br />我们可以一起把事情做出来。</h2>
               <p>家庭教育机构、专业工作者、技术伙伴、研究伙伴、资源与投资伙伴。合作从具体问题和小范围试点开始，而不是先承诺宏大的结果。</p>
             </div>

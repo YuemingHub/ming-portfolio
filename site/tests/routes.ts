@@ -2,7 +2,7 @@ export const ROUTES = [
   {
     path: "/",
     title: "让生命与世界更好地连接 · YUE MING ECOSYSTEM",
-    h1: "让生命与世界更好地连接。",
+    h1: "月明｜家庭生命成长",
     canonical: "https://ymai.me/",
     images: 3,
   },
