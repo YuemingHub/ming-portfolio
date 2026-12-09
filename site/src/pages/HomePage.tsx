@@ -47,7 +47,7 @@ const SPACES = [
     en: "World Space · ymai.fun",
     title: "不懂技术，也能用 AI 把想做的事做成。",
     body: "不要求从零创造工具。选一件你真想做的事，马上开始；每件事都替你选好了工具和第一步，照着做就行。",
-    tags: ["7 个目标", "三步上手", "现实结果"],
+    tags: ["选一件事", "现成工具", "第一步"],
     url: "https://ymai.fun",
     visual: (
       <BrowserFrame
@@ -63,13 +63,13 @@ const SPACES = [
 const HERO_FACTS = [
   { no: "01", text: "2016 年起，在家庭教育一线。", small: "学习力课程老师 → 入户家访 → 家长导师" },
   { no: "02", text: "心理学背景。", small: "应用心理学本科在读 · 心理咨询专科 · 心理教育教师资格证" },
-  { no: "03", text: "现在把这些经验做成研究、知识和产品。", small: "LRDF · MKI · Family Space · Agent Space" },
+  { no: "03", text: "现在把这些经验做成研究、知识和产品。", small: "研究 · 知识加工 · AI 产品" },
 ];
 
 const JOURNEY = [
   { no: "01", title: "真实家庭教育实践", text: "2016 年起一线：学习力课程、入户家访、家长长期支持；服务过学习困难、厌学休学、长期居家、情绪困扰、亲子冲突的家庭；这些经验现在继续用在研究、内容和产品里。", status: "持续" },
-  { no: "02", title: "LRDF 理论研究", text: "从真实案例里提炼家庭支持方法；是持续研究中的框架，不是已经证实的结论。", status: "研究中" },
-  { no: "03", title: "MKI 知识加工", text: "把咨询记录、研究资料和课程内容，整理成可查、可追溯、能说明适用边界的知识；先服务我自己的工作和产品。", status: "内部建设" },
+  { no: "02", title: "LRDF 理论研究（家庭如何承接、恢复、成长）", text: "从真实案例里提炼家庭支持方法；是持续研究中的框架，不是已经证实的结论。", status: "研究中" },
+  { no: "03", title: "MKI 知识加工（把资料整理成可查知识）", text: "把咨询记录、研究资料和课程内容，整理成可查、可追溯、能说明适用边界的知识；先服务我自己的工作和产品。", status: "内部建设" },
   { no: "04", title: "AI 与产品建设", text: "Family Space 做家庭对话、长期记忆与安全边界；World Space 帮普通人选一个 AI 目标、迈出第一步；Agent Space 是内部让 AI 接手工作的连接与治理。都在建设或验证。", status: "建设 / 验证" },
   { no: "05", title: "现实应用与持续修正", text: "用真实反馈改内容、改产品、改方法；不把没做到的写成已上线。", status: "持续" },
 ];
@@ -146,7 +146,7 @@ export function HomePage() {
         <div className="shell">
           <p className="chain-kicker">不是几件并列的产品，是一条线</p>
           <p className="chain-line">
-            真实家庭教育实践 → LRDF 理论研究 → MKI 知识加工 → AI 与产品建设 → 现实应用与持续修正。
+            真实家庭教育实践 → LRDF 理论研究（家庭如何承接、恢复、成长） → MKI 知识加工（把资料整理成可查知识） → AI 与产品建设 → 现实应用与持续修正。
           </p>
         </div>
       </section>
