@@ -39,10 +39,10 @@ export function AgentSpacePage() {
   return (
     <>
       <PageHeader
-        kicker="AGENT SPACE · 连接与执行"
-        title={<>让 AI 与人的真实目标，<br />持续发生作用。</>}
-        lede="Agent Space 不是另一个聊天窗口，也不是只有工程师才能进入的工作台。它是一套连接人、AI、工具、知识、技术与现实资源的工作方法，目前是在真实项目里用出来的。"
-        meta={["当前状态 · VALIDATION", "8 项目标能力", "4 个真实案例", "不是独立产品"]}
+        kicker="AGENT SPACE · AI 怎么帮我"
+        title={<>AI 现在能帮我做什么，<br />不能做什么。</>}
+        lede="这一页讲：我怎么让 AI 真正接手一部分真实工作，哪些已经跑过、哪些只是接上了还没验证。它不是另一个聊天窗口，也不是只有工程师才能用的东西。"
+        meta={["同行协作环境 · 还在验证", "8 项目标能力", "4 个真实案例", "不是独立产品"]}
       />
 
       <section className="section">

@@ -25,9 +25,9 @@ export function EcosystemPage() {
   return (
     <>
       <PageHeader
-        kicker="ECOSYSTEM · 体系总览"
-        title={<>这些项目不是孤立的，<br />它们共同构成一套体系。</>}
-        lede="从人的生活空间，到专业服务、研究与知识、连接与执行、技术探索，五个区域回答不同的问题。点击任一节点，查看它面向谁、解决什么、当前做到哪里、还缺什么。"
+        kicker="ECOSYSTEM · 这些事怎么连起来"
+        title={<>这些事，为什么放在一起。</>}
+        lede="这一页说明：我做的这些事彼此是什么关系、各自解决什么问题、现在做到哪一步。点开任一节点可以看细节；第一次来不点也能看懂下面的话。"
         meta={[`${MAP_NODES.length} 个节点`, `${MAP_ZONES.length} 个区域`, `${MAP_RELATION_COUNT} 条关系`, "项目状态核对日期见表"]}
       />
 

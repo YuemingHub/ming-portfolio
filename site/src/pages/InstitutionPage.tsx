@@ -22,7 +22,7 @@ export function InstitutionPage() {
         kicker="INSTITUTION · 机构服务"
         title={<>让家庭教育机构拥有<br />真正持续运行的服务体系。</>}
         lede="机构不缺课程、导师和经验，真正难的是把它们串起来，变成一条连续、能回头看、也能不断改的家庭服务。"
-        meta={["Family Service OS", "当前状态 CODE_ACCEPTED", "未部署 · 未接入真实机构数据"]}
+        meta={["机构服务系统", "代码已验收，还没上线", "未接入真实机构数据"]}
       />
 
       <section className="section">

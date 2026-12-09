@@ -9,7 +9,7 @@ export const ROUTES = [
   {
     path: "/ecosystem",
     title: "体系总览 · YUE MING ECOSYSTEM",
-    h1: "这些项目不是孤立的，它们共同构成一套体系。",
+    h1: "这些事，为什么放在一起。",
     canonical: "https://ymai.me/ecosystem",
     images: 0,
   },
@@ -30,14 +30,14 @@ export const ROUTES = [
   {
     path: "/expert-and-research",
     title: "专业与研究 · YUE MING ECOSYSTEM",
-    h1: "专业判断需要依据，也需要允许修正。",
+    h1: "我的研究和书，现在到哪一步。",
     canonical: "https://ymai.me/expert-and-research",
     images: 0,
   },
   {
     path: "/agent-space",
     title: "Agent Space · YUE MING ECOSYSTEM",
-    h1: "让 AI 与人的真实目标，持续发生作用。",
+    h1: "AI 现在能帮我做什么，不能做什么。",
     canonical: "https://ymai.me/agent-space",
     images: 0,
   },

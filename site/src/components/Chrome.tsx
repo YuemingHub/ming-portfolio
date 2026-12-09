@@ -146,8 +146,8 @@ export function StatusPill({ status, compact = false }: { status: Status; compac
   return (
     <span className={`status status-${meta.tone}${compact ? " is-compact" : ""}`} title={meta.description}>
       <i aria-hidden="true" />
-      <span className="status-en">{meta.label}</span>
-      {compact ? <span className="sr-only">{meta.zh}</span> : <span className="status-zh">{meta.zh}</span>}
+      <span className="status-zh">{meta.zh}</span>
+      <span className="sr-only status-en">{meta.label}</span>
     </span>
   );
 }

@@ -35,10 +35,10 @@ test("旅程 2 · 技术评估者：核对体系关系与验证中状态", async
   await expect(page.locator("body")).toContainText("公开导航链接不等于数据互通");
 
   await page.goto("/ming/evidence", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /^VALIDATION/ }).click();
+  await page.getByRole("button", { name: /^正在验证/ }).click();
   await expect(page.locator(".filter-result")).toHaveText("显示 5 / 16 条记录");
   await expect(page.locator(".evidence-table tbody tr")).toHaveCount(5);
-  await expect(page.getByRole("button", { name: /^HOLD 0$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^还不能发布 0$/ })).toBeVisible();
 
   await page.screenshot({ path: testInfo.outputPath("journey-2-technical.png"), fullPage: false });
 });
@@ -65,7 +65,7 @@ test("旅程 4 · 研究/写作者：从专业页进入研究资产与证据", a
   await expect(page.locator("body")).toContainText("未关闭");
 
   await page.goto("/ming/evidence", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /^RESEARCH/ }).click();
+  await page.getByRole("button", { name: /^研究 \/ 理论探索/ }).click();
   await expect(page.locator(".filter-result")).toHaveText("显示 3 / 16 条记录");
   await expect(page.locator(".evidence-table tbody tr")).toHaveCount(3);
 
@@ -78,7 +78,7 @@ test("旅程 5 · 技术评估者：核对 MKI 与 ShengLuo 的接入边界", as
   await expect(page.locator(".connected-card")).toHaveCount(2);
   await expect(page.locator(".connected-card").nth(0)).toContainText("真实知识读取与公众可用性仍未验证");
   await expect(page.locator(".connected-card").nth(1)).toContainText("公开安装不等于当前版本已验证");
-  await expect(page.locator(".connected-card .status-en")).toHaveText(["VALIDATION", "VALIDATION"]);
+  await expect(page.locator(".connected-card .status-zh")).toHaveText(["正在验证", "正在验证"]);
   await page.locator("#connected-projects").scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath("journey-5-connected-projects.png"), fullPage: false });
 
@@ -95,7 +95,7 @@ test("旅程 5 · 技术评估者：核对 MKI 与 ShengLuo 的接入边界", as
   );
 
   const shengluo = page.locator("#project-shengluo");
-  await expect(shengluo).toContainText("发行仓，不是开发真源");
+  await expect(shengluo).toContainText("发布用的仓库，不是开发主仓");
   await expect(shengluo.getByText("VALIDATION", { exact: true })).toBeVisible();
   await expect(shengluo.getByRole("link", { name: "dsh-shengluo 公开发行仓" })).toHaveAttribute(
     "href",

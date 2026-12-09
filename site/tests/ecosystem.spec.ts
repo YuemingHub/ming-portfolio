@@ -27,7 +27,7 @@ test("体系图包含 MKI 与 dsh ShengLuo，并保留验证边界", async ({ pa
   await expect(shengluo).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".panel-title")).toHaveText("ShengLuo · dsh");
   await expect(page.locator(".panel-statuses")).toContainText("VALIDATION");
-  await expect(page.locator(".map-panel")).toContainText("dsh-shengluo 是发行仓，不是开发真源");
+  await expect(page.locator(".map-panel")).toContainText("dsh-shengluo 只是发布用的仓库，不是开发主仓");
   await expect(page.locator(".map-panel")).toContainText("不能宣称公众可安装当前版本");
 
   const layout = await page.locator(".map-canvas").evaluate((canvas) => {

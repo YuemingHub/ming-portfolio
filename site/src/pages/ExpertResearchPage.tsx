@@ -12,11 +12,11 @@ import {
 } from "@/site/content";
 
 const EXPERT_LAYERS = [
-  { layer: "1", name: "SKILL 库", body: "15 类常见场景、可以照着说的话、分阶段的应对，以及孩子状态怎么记。" },
-  { layer: "2", name: "AGENT 层", body: "先认出是什么场景，再按顺序调用对应的做法，最后组成一段回复。6 个已启用，1 个做了一半，2 个想清楚后决定不做。" },
-  { layer: "3", name: "规则引擎", body: "管分流、输出、安全、隐私和一步步怎么判断。先过安全这一关，再谈教育上的做法。" },
-  { layer: "4", name: "输出层", body: "能出咨询回复、干预方案、话术、课程、文章和视频脚本；哪些真做得出来、哪些还缺材料，一项项标清楚。" },
-  { layer: "+", name: "检查标准（evals）", body: "没有检查标准，前面做得再漂亮也不知道对不对。F05 专门检查「这句话该不该说」。" },
+  { layer: "1", name: "场景资料库", body: "15 类常见场景、可以照着说的话、分阶段的应对，以及孩子状态怎么记。" },
+  { layer: "2", name: "怎么接话", body: "先认出是什么场景，再按顺序调用对应的做法，最后组成一段回复。6 个已启用，1 个做了一半，2 个想清楚后决定不做。" },
+  { layer: "3", name: "判断规则", body: "管分流、输出、安全、隐私和一步步怎么判断。先过安全这一关，再谈教育上的做法。" },
+  { layer: "4", name: "怎么回答", body: "能出咨询回复、干预方案、话术、课程、文章和视频脚本；哪些真做得出来、哪些还缺材料，一项项标清楚。" },
+  { layer: "+", name: "怎么检查", body: "没有检查标准，前面做得再漂亮也不知道对不对。其中一项专门检查「这句话该不该说」。" },
 ];
 
 const JUDGMENT_PATH = [
@@ -31,10 +31,10 @@ export function ExpertResearchPage() {
   return (
     <>
       <PageHeader
-        kicker="EXPERTISE & RESEARCH · 专业与研究"
-        title={<>专业判断需要依据，<br />也需要允许修正。</>}
-        lede="专家经验、研究中的想法、还没出版的家长读本，是三件不同的事，把握程度也不一样。这一页把它们分开说，不把还在验证的东西说成已经成立。"
-        meta={["Yueming Expert OS · VALIDATION", "LRDF · RESEARCH", "《先看清，再伸手》· 家长读本 · RESEARCH", "Family Reality Lab · RESEARCH"]}
+        kicker="EXPERTISE & RESEARCH · 研究与书"
+        title={<>我的研究和书，<br />现在到哪一步。</>}
+        lede="这一页讲三件不同的事：给同行用的判断辅助、我自己的研究框架、还没出版的书。哪些只是想法、哪些还在验证、哪些已经能拿出来看，分开写清楚。"
+        meta={["同行判断辅助 · 还在验证", "研究框架 · 研究中", "书稿 · 未出版 · 研究中", "家庭现实观察 · 研究中"]}
       />
 
       <nav className="anchor-nav shell" aria-label="本页章节">
@@ -119,7 +119,7 @@ export function ExpertResearchPage() {
 
           <div className="callout-row">
             <p className="callout"><span>2026-09-29 的真实形态复合案例。</span>第一次用真实案例跑完整条判断路径，发现风险分级和转介话术会打架，而且安全这一关没有检查标准。</p>
-            <p className="callout"><span>安全这一关，是第一次真跑之后补上的。</span>F05 专门检查「看起来很专业、其实该停下来」的情况；在此之前，没有任何检查在看这件事。</p>
+            <p className="callout"><span>安全这一关，是第一次真跑之后补上的。</span>其中一项专门检查「看起来很专业、其实该停下来」的情况；在此之前，没有任何检查在看这件事。</p>
             <p className="callout"><span>不替代专业责任。</span>系统要分清：哪些是事实、哪些是家长的理解、哪些是猜测、哪些还不知道。安全处置和转介，最后仍由人负责。</p>
           </div>
         </div>
