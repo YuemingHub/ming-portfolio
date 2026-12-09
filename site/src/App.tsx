@@ -14,8 +14,8 @@ import { useLocation } from "@/site/router";
 
 const ROUTES: Record<string, { title: string; description: string; element: () => ReactNode }> = {
   "/": {
-    title: "让生命与世界更好地连接",
-    description: "YUE MING ECOSYSTEM 作品集：家庭、自己、世界三个生活空间，以及机构服务、专业判断、研究与 Agent Space 的真实状态、证据与限制。",
+    title: "月明｜家庭生命成长",
+    description: "月明：2016 年起在家庭教育一线。从真实家庭出发，理解生命如何成长，并用 AI 把理解变成现实中的支持。",
     element: () => <HomePage />,
   },
   "/ecosystem": {

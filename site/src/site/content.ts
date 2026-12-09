@@ -2,8 +2,8 @@ import type { MapNode, MapZone, Project, Status, StatusMeta } from "./types";
 
 export const SITE = {
   name: "YUE MING ECOSYSTEM",
-  title: "让生命与世界更好地连接",
-  version: "2026.11",
+  title: "月明｜家庭生命成长",
+  version: "2026.12",
   verifiedAt: "逐项目见表",
   canonical: "https://ymai.me/",
   selfSpace: "https://ymai.me/gui/",

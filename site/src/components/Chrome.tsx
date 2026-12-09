@@ -109,7 +109,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <Mark />
           <p className="footer-title">YUE MING ECOSYSTEM</p>
-          <p className="footer-line">让生命与世界更好地连接。</p>
+          <p className="footer-line">从真实家庭出发，理解生命如何成长。</p>
         </div>
         <nav className="footer-nav" aria-label="页脚导航">
           {NAV_ITEMS.map((item) => (
