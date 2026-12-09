@@ -97,7 +97,7 @@ test("旅程 5 · 技术评估者：核对 MKI 与 ShengLuo 的接入边界", as
   const shengluo = page.locator("#project-shengluo");
   await expect(shengluo).toContainText("发布用的仓库，不是开发主仓");
   await expect(shengluo.getByText("VALIDATION", { exact: true })).toBeVisible();
-  await expect(shengluo.getByRole("link", { name: "dsh-shengluo 公开发行仓" })).toHaveAttribute(
+  await expect(shengluo.getByRole("link", { name: "dsh-shengluo 发布仓库" })).toHaveAttribute(
     "href",
     "https://github.com/YuemingHub/dsh-shengluo",
   );

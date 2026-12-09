@@ -208,7 +208,7 @@ export function EvidencePage() {
                     </dd>
                   </div>
                   <div><dt>上次核对</dt><dd>{project.verified}</dd></div>
-                  <div><dt>限制 / 不能宣称</dt><dd>{project.limits}</dd></div>
+                  <div><dt>还没做到 / 不能保证</dt><dd>{project.limits}</dd></div>
                 </dl>
               </article>
             ))}

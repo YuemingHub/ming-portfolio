@@ -282,7 +282,7 @@ export const PROJECTS: Project[] = [
     status: "VALIDATION",
     evidence: [
       { label: "私有源码与本地产品分支：已核对", kind: "private-doc" },
-      { label: "dsh-shengluo 公开发行仓", kind: "public", href: "https://github.com/YuemingHub/dsh-shengluo" },
+      { label: "dsh-shengluo 发布仓库", kind: "public", href: "https://github.com/YuemingHub/dsh-shengluo" },
       { label: "ShengLuo 源码仓：访问受限", kind: "pending", href: "https://github.com/YuemingHub/ShengLuo" },
       { label: "当前分支已推送且远端可恢复：待核实", kind: "pending" },
     ],
@@ -494,11 +494,11 @@ export const MAP_NODES: MapNode[] = [
     audience: "使用 AI 助手插件的开发者",
     problem: "把 DSH 的原生会话、任务与定时能力组织成插件，同时分清源码、发行产物与公开作品集。",
     statuses: ["VALIDATION"],
-    capabilities: ["DSH 原生会话、任务与定时能力", "源码仓与公开发行仓分开", "Agent Space 插件接入边界已登记"],
+    capabilities: ["DSH 原生会话、任务与定时能力", "源码仓与发布仓库分开", "Agent Space 插件接入边界已登记"],
     limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；本地当前分支尚未推送，不能宣称公众可安装当前版本。",
     links: [
       { label: "看接入边界与证据", internal: "/agent-space#connected-projects" },
-      { label: "dsh-shengluo 公开发行仓", href: "https://github.com/YuemingHub/dsh-shengluo" },
+      { label: "dsh-shengluo 发布仓库", href: "https://github.com/YuemingHub/dsh-shengluo" },
     ],
   },
   {
@@ -746,7 +746,7 @@ export const EVIDENCE_RULES = [
   "代码接受不等同于部署上线。",
   "原型不等同于正式产品。",
   "研究假设不等同于已证实结论。",
-  "证据要分层标注：公开能核对的、内部留档的、还缺的；内部记录不公开原文、链接或文件名。",
+  "证据要分层标注：公开能核对的、内部记录的、还缺的；内部记录不公开原文、链接或文件名。",
   "私有仓库、密钥、家庭隐私和安全上的实现细节，都不对公众公开。",
 ];
 
