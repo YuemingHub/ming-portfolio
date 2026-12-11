@@ -60,10 +60,28 @@ const SPACES = [
   },
 ];
 
-const HERO_FACTS = [
-  { no: "01", text: "2016 年起，在家庭教育一线。", small: "学习力课程老师 → 入户家访 → 家长导师" },
-  { no: "02", text: "心理学背景。", small: "应用心理学本科在读 · 心理咨询专科 · 心理教育教师资格证" },
-  { no: "03", text: "现在把这些经验做成研究、知识和产品。", small: "研究 · 知识加工 · AI 产品" },
+const HERO_MOMENTS = [
+  {
+    no: "01",
+    label: "崩溃时",
+    quote: "我怕他发脾气，怕他动手。",
+    read: "我听到的不是「孩子难管」，是家里已经没人敢动了。",
+    action: "所以先接住人，再谈方法。",
+  },
+  {
+    no: "02",
+    label: "无助时",
+    quote: "放弃了不甘心，可不知道怎么帮孩子走出来。",
+    read: "不是缺道理，是缺一个人陪着走下一步。",
+    action: "所以有长期陪伴与持续跟进。",
+  },
+  {
+    no: "03",
+    label: "知道做不到时",
+    quote: "道理都懂……但真的太折磨人了。",
+    read: "知道和做到之间，缺的是能用的支持。",
+    action: "所以把一线经验做成研究、知识和产品。",
+  },
 ];
 
 const JOURNEY = [
@@ -128,17 +146,17 @@ export function HomePage() {
               想合作？<Link to="/cooperation">看合作方式</Link>
             </p>
           </div>
-          <ol className="hero-things" aria-label="关于月明的三个事实">
-            {HERO_FACTS.map((fact) => (
-              <li key={fact.no}>
-                <span className="thing-no">{fact.no}</span>
-                <div>
-                  <p>{fact.text}</p>
-                  <small>{fact.small}</small>
-                </div>
-              </li>
+          <div className="hero-moments" aria-label="三句家长原话">
+            {HERO_MOMENTS.map((moment) => (
+              <article className="hero-moment" key={moment.no}>
+                <p className="moment-label"><span>{moment.no}</span>{moment.label}</p>
+                <p className="moment-quote">「{moment.quote}」</p>
+                <p className="moment-read">{moment.read}</p>
+                <p className="moment-action">{moment.action}</p>
+              </article>
             ))}
-          </ol>
+            <p className="moments-note">以上为已脱敏的家长原话。</p>
+          </div>
         </div>
       </section>
 
@@ -166,6 +184,9 @@ export function HomePage() {
             </p>
             <p>
               所以我的顺序一直是：先看现场，再讲道理；先把真实发生的事弄清楚，再谈方法和产品。
+            </p>
+            <p>
+              我的专业底子是心理学：应用心理学本科在读，心理咨询专科，心理教育教师资格证。
             </p>
           </div>
           <ul className="practice-principles" aria-label="我的三条原则">

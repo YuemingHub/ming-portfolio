@@ -5826,3 +5826,71 @@ body.menu-open {
     justify-self: start;
   }
 }
+
+/* ————————————————————————————————————————————————
+   Home v6 · 2026-12-10 · 三句家长原话
+   ———————————————————————————————————————————————— */
+
+.hero-moments {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  border-top: 1px solid rgba(244, 241, 232, 0.24);
+}
+
+.hero-moment {
+  padding: 16px 0 18px;
+  border-bottom: 1px solid rgba(244, 241, 232, 0.16);
+}
+
+.moment-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: #e0a37c;
+}
+
+.moment-label span {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.moment-quote {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.65;
+  color: var(--paper);
+}
+
+.moment-read {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(244, 241, 232, 0.74);
+}
+
+.moment-action {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(244, 241, 232, 0.94);
+}
+
+.moments-note {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: rgba(244, 241, 232, 0.62);
+}
+
+@media (max-width: 1120px) {
+  .hero-moments {
+    max-width: 680px;
+  }
+}
