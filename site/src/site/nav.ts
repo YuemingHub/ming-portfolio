@@ -1,3 +1,10 @@
+export const PRIMARY_NAV = [
+  { path: "/", label: "首页", en: "HOME" },
+  { path: "/spaces", label: "三个空间", en: "THREE SPACES" },
+  { path: "/expert-and-research", label: "研究与书", en: "EXPERTISE & RESEARCH" },
+  { path: "/evidence", label: "做到哪一步", en: "EVIDENCE" },
+];
+
 export const NAV_ITEMS = [
   { path: "/", label: "首页", en: "HOME" },
   { path: "/ecosystem", label: "一张图看全", en: "ECOSYSTEM" },

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@/site/router";
-import { NAV_ITEMS } from "@/site/nav";
+import { NAV_ITEMS, PRIMARY_NAV } from "@/site/nav";
 import { CONTACT, SITE, STATUS_META } from "@/site/content";
 import { assetUrl } from "@/site/base";
 import type { Status } from "@/site/types";
@@ -41,7 +41,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="desktop-nav" aria-label="主导航">
-          {NAV_ITEMS.map((item) => (
+          {PRIMARY_NAV.map((item) => (
             <Link
               key={item.path}
               to={item.path}
@@ -51,9 +51,6 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a href={SITE.selfSpace} className="nav-link">
-            Self Space <span aria-hidden="true">↗</span>
-          </a>
         </nav>
 
         <div className="header-actions">
