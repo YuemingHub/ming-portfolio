@@ -263,7 +263,6 @@ export function ExpertResearchPage() {
                 <p><span>最近记录</span><b>2026-10-27 作者审阅稿</b></p>
                 <p><span>当前状态</span><b>完整作者审阅稿 · 作者审阅中 · 未出版</b></p>
                 <p><span>未完成</span><b>作者终审 · 独立专业审查</b></p>
-                <p><span>还不能说</span><b>已定稿 · 已出版 · 已有人读过并验证</b></p>
               </div>
             </div>
           </div>

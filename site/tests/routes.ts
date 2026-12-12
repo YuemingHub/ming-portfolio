@@ -14,6 +14,13 @@ export const ROUTES = [
     images: 0,
   },
   {
+    path: "/lineage",
+    title: "体系脉络 · YUE MING ECOSYSTEM",
+    h1: "这些事，是一条线。",
+    canonical: "https://ymai.me/lineage",
+    images: 0,
+  },
+  {
     path: "/spaces",
     title: "三个空间 · YUE MING ECOSYSTEM",
     h1: "人的生活，不是一个单独的问题。",

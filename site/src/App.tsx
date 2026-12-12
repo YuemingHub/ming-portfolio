@@ -7,6 +7,7 @@ import { EvidencePage } from "@/pages/EvidencePage";
 import { ExpertResearchPage } from "@/pages/ExpertResearchPage";
 import { HomePage } from "@/pages/HomePage";
 import { InstitutionPage } from "@/pages/InstitutionPage";
+import { LineagePage } from "@/pages/LineagePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { SpacesPage } from "@/pages/SpacesPage";
 import { canonicalFor } from "@/site/base";
@@ -22,6 +23,11 @@ const ROUTES: Record<string, { title: string; description: string; element: () =
     title: "体系总览",
     description: "用五个区域和十二个节点的关系图，分清哪些公开入口已经核对过、哪些关系还在设计、哪些只是未来的方向；不把概念上的关系画成已经打通的数据流。",
     element: () => <EcosystemPage />,
+  },
+  "/lineage": {
+    title: "体系脉络",
+    description: "真实实践、LRDF 研究、MKI 知识加工、AI 与产品、现实修正，是一条线，不是五个互不相关的产品。",
+    element: () => <LineagePage />,
   },
   "/spaces": {
     title: "三个空间",

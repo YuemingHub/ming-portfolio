@@ -114,6 +114,7 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+          <Link to="/lineage">体系脉络</Link>
           <Link to="/cooperation">联系与合作</Link>
         </nav>
         <div className="footer-meta">

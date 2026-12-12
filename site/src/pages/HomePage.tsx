@@ -110,6 +110,7 @@ export function HomePage() {
           <p className="chain-line">
             先看现场，再讲道理：把真实家庭里的问题，写成研究、知识和产品。
           </p>
+          <p className="chain-link"><ArrowLink to="/lineage">看完整脉络</ArrowLink></p>
         </div>
       </section>
 
