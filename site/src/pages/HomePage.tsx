@@ -1,6 +1,7 @@
 import { Atlas } from "@/components/Atlas";
 import { Arrow, ArrowLink, BrowserFrame, SectionHeading } from "@/components/Chrome";
 import { Link } from "@/site/router";
+import { assetUrl } from "@/site/base";
 import { CONTACT } from "@/site/content";
 
 const SPACES = [
@@ -57,30 +58,6 @@ const SPACES = [
         caption="公开首页首屏实拍 · 2026-11-02 · 第三方工具可用性不由本站保证"
       />
     ),
-  },
-];
-
-const HERO_MOMENTS = [
-  {
-    no: "01",
-    label: "崩溃时",
-    quote: "我怕他发脾气，怕他动手。",
-    read: "我听到的不是「孩子难管」，是家里已经没人敢动了。",
-    action: "所以先接住人，再谈方法。",
-  },
-  {
-    no: "02",
-    label: "无助时",
-    quote: "放弃了不甘心，可不知道怎么帮孩子走出来。",
-    read: "不是缺道理，是缺一个人陪着走下一步。",
-    action: "所以有长期陪伴与持续跟进。",
-  },
-  {
-    no: "03",
-    label: "知道做不到时",
-    quote: "道理都懂……但真的太折磨人了。",
-    read: "知道和做到之间，缺的是能用的支持。",
-    action: "所以把一线经验做成研究、知识和产品。",
   },
 ];
 
@@ -146,16 +123,31 @@ export function HomePage() {
               想合作？<Link to="/cooperation">看合作方式</Link>
             </p>
           </div>
-          <div className="hero-moments" aria-label="三句家长原话">
-            {HERO_MOMENTS.map((moment) => (
-              <article className="hero-moment" key={moment.no}>
-                <p className="moment-label"><span>{moment.no}</span>{moment.label}</p>
-                <p className="moment-quote">「{moment.quote}」</p>
-                <p className="moment-read">{moment.read}</p>
-                <p className="moment-action">{moment.action}</p>
-              </article>
-            ))}
-            <p className="moments-note">以上为已脱敏的家长原话。</p>
+          <div className="workbench" aria-label="我的工作台">
+            <article className="bench-item">
+              <p className="bench-label">在写</p>
+              <div className="bench-paper">
+                <p className="bench-book-title">《先看清，再伸手》</p>
+                <p className="bench-book-sub">四部十一章及结语</p>
+                <p className="bench-book-status">作者审阅稿 · 未出版</p>
+              </div>
+              <p className="bench-caption">把十年一线经验，写成家长读得懂的书。</p>
+            </article>
+            <article className="bench-item">
+              <p className="bench-label">在研究</p>
+              <div className="bench-diagram" role="img" aria-label="LRDF 三项任务：接住、恢复、成熟">
+                <span>接住</span><i aria-hidden="true">→</i><span>恢复</span><i aria-hidden="true">→</i><span>成熟</span>
+                <small>LRDF · 研究中</small>
+              </div>
+              <p className="bench-caption">从真实案例里，提炼家庭支持的方法。</p>
+            </article>
+            <article className="bench-item">
+              <p className="bench-label">在做</p>
+              <div className="bench-product">
+                <img src={assetUrl("/media/ymai-love.png")} alt="Family Space 公开首页实拍：深色页面，标题为「这里，留给你们家。」" />
+              </div>
+              <p className="bench-caption">Family Space · 公开页能打开；登录后不在本站展示。</p>
+            </article>
           </div>
         </div>
       </section>

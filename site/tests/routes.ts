@@ -4,7 +4,7 @@ export const ROUTES = [
     title: "月明｜家庭生命成长 · YUE MING ECOSYSTEM",
     h1: "月明｜家庭生命成长",
     canonical: "https://ymai.me/",
-    images: 3,
+    images: 4,
   },
   {
     path: "/ecosystem",
