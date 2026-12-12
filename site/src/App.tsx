@@ -7,6 +7,7 @@ import { EvidencePage } from "@/pages/EvidencePage";
 import { ExpertResearchPage } from "@/pages/ExpertResearchPage";
 import { HomePage } from "@/pages/HomePage";
 import { InstitutionPage } from "@/pages/InstitutionPage";
+import { LineagePage } from "@/pages/LineagePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { SpacesPage } from "@/pages/SpacesPage";
 import { canonicalFor } from "@/site/base";
@@ -14,14 +15,19 @@ import { useLocation } from "@/site/router";
 
 const ROUTES: Record<string, { title: string; description: string; element: () => ReactNode }> = {
   "/": {
-    title: "让生命与世界更好地连接",
-    description: "YUE MING ECOSYSTEM 作品集：家庭、自己、世界三个生活空间，以及机构服务、专业判断、研究与 Agent Space 的真实状态、证据与限制。",
+    title: "月明｜家庭生命成长",
+    description: "月明：2016 年起在家庭教育一线。从真实家庭出发，理解生命如何成长，并用 AI 把理解变成现实中的支持。",
     element: () => <HomePage />,
   },
   "/ecosystem": {
     title: "体系总览",
     description: "用五个区域和十二个节点的关系图，分清哪些公开入口已经核对过、哪些关系还在设计、哪些只是未来的方向；不把概念上的关系画成已经打通的数据流。",
     element: () => <EcosystemPage />,
+  },
+  "/lineage": {
+    title: "体系脉络",
+    description: "真实实践、LRDF 研究、MKI 知识加工、AI 与产品、现实修正，是一条线，不是五个互不相关的产品。",
+    element: () => <LineagePage />,
   },
   "/spaces": {
     title: "三个空间",
@@ -45,7 +51,7 @@ const ROUTES: Record<string, { title: string; description: string; element: () =
   },
   "/evidence": {
     title: "证据与进展",
-    description: "16 条项目记录、7 种状态；证据分成公开能核对、内部留档、还缺的三层，哪天核对、哪些话不能说，都一起列出来。",
+    description: "16 条项目记录、7 种状态；证据分成公开能核对、内部记录、还缺的三层，哪天核对、哪些话不能说，都一起列出来。",
     element: () => <EvidencePage />,
   },
   "/cooperation": {

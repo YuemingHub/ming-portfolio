@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@/site/router";
-import { NAV_ITEMS } from "@/site/nav";
+import { NAV_ITEMS, PRIMARY_NAV } from "@/site/nav";
 import { CONTACT, SITE, STATUS_META } from "@/site/content";
 import { assetUrl } from "@/site/base";
 import type { Status } from "@/site/types";
@@ -41,7 +41,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="desktop-nav" aria-label="主导航">
-          {NAV_ITEMS.map((item) => (
+          {PRIMARY_NAV.map((item) => (
             <Link
               key={item.path}
               to={item.path}
@@ -51,9 +51,6 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a href={SITE.selfSpace} className="nav-link">
-            Self Space <span aria-hidden="true">↗</span>
-          </a>
         </nav>
 
         <div className="header-actions">
@@ -109,7 +106,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <Mark />
           <p className="footer-title">YUE MING ECOSYSTEM</p>
-          <p className="footer-line">让生命与世界更好地连接。</p>
+          <p className="footer-line">从真实家庭出发，理解生命如何成长。</p>
         </div>
         <nav className="footer-nav" aria-label="页脚导航">
           {NAV_ITEMS.map((item) => (
@@ -117,6 +114,7 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+          <Link to="/lineage">体系脉络</Link>
           <Link to="/cooperation">联系与合作</Link>
         </nav>
         <div className="footer-meta">
@@ -146,8 +144,8 @@ export function StatusPill({ status, compact = false }: { status: Status; compac
   return (
     <span className={`status status-${meta.tone}${compact ? " is-compact" : ""}`} title={meta.description}>
       <i aria-hidden="true" />
-      <span className="status-en">{meta.label}</span>
-      {compact ? <span className="sr-only">{meta.zh}</span> : <span className="status-zh">{meta.zh}</span>}
+      <span className="status-zh">{meta.zh}</span>
+      <span className="sr-only status-en">{meta.label}</span>
     </span>
   );
 }

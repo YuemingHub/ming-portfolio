@@ -2,14 +2,14 @@ import type { MapNode, MapZone, Project, Status, StatusMeta } from "./types";
 
 export const SITE = {
   name: "YUE MING ECOSYSTEM",
-  title: "让生命与世界更好地连接",
-  version: "2026.11",
+  title: "月明｜家庭生命成长",
+  version: "2026.12",
   verifiedAt: "逐项目见表",
   canonical: "https://ymai.me/",
   selfSpace: "https://ymai.me/gui/",
   legacy: "https://ymai.fun/ming/",
   backup: "https://yueminghub.github.io/ming-portfolio/",
-  note: "项目状态以每条记录标注的核对日期为准。没有标 LIVE_VERIFIED 的能力，不当作已经上线。",
+  note: "项目状态以每条记录标注的核对日期为准。没有标“公开页已确认”的能力，不当作已经上线。",
 };
 
 export const CONTACT = {
@@ -170,7 +170,7 @@ export const PROJECTS: Project[] = [
     name: "Yueming Expert OS",
     en: "专业判断辅助系统",
     audience: "专业工作者",
-    capability: "15 类场景库、6 个已启用 Agent、6 个 Skill、安全这一关和 F01–F05 检查项。",
+    capability: "15 类场景库、6 个已启用助手、6 类做法、安全这一关和五项安全检查。",
     status: "VALIDATION",
     evidence: [
       { label: "系统结构与真实启用数量：已核对", kind: "private-doc" },
@@ -260,7 +260,7 @@ export const PROJECTS: Project[] = [
   {
     id: "mki",
     name: "MKI",
-    en: "Ming Knowledge Intelligence · 知识 refinery",
+    en: "Ming Knowledge Intelligence · 知识加工",
     audience: "知识工作者、Agent 与协作者",
     capability: "把知识整理成可检索、可追溯、可带出处与适用边界的使用单元；Agent Space 已登记它的恢复、调用和不可用降级方式。",
     status: "VALIDATION",
@@ -276,18 +276,18 @@ export const PROJECTS: Project[] = [
   {
     id: "shengluo",
     name: "ShengLuo",
-    en: "DeepSeek Harness 插件与源码",
-    audience: "使用 DeepSeek Harness 的开发者",
+    en: "AI 助手插件与源码",
+    audience: "使用 AI 助手插件的开发者",
     capability: "把 DSH 的原生会话、任务与定时能力组织成可接入 Agent Space 的插件；源码、发行产物与公开作品集保持分开。",
     status: "VALIDATION",
     evidence: [
       { label: "私有源码与本地产品分支：已核对", kind: "private-doc" },
-      { label: "dsh-shengluo 公开发行仓", kind: "public", href: "https://github.com/YuemingHub/dsh-shengluo" },
+      { label: "dsh-shengluo 发布仓库", kind: "public", href: "https://github.com/YuemingHub/dsh-shengluo" },
       { label: "ShengLuo 源码仓：访问受限", kind: "pending", href: "https://github.com/YuemingHub/ShengLuo" },
       { label: "当前分支已推送且远端可恢复：待核实", kind: "pending" },
     ],
     verified: "2026-11-25",
-    limits: "dsh-shengluo 是发行仓，不是开发真源；本地当前分支尚未推送，公开源码与发布说明也不可访问。不能据此宣称公众可安装当前版本。",
+    limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；本地当前分支尚未推送，公开源码与发布说明也不可访问。不能据此宣称公众可安装当前版本。",
     route: "/agent-space#connected-projects",
   },
   {
@@ -419,7 +419,7 @@ export const MAP_NODES: MapNode[] = [
     audience: "专业工作者",
     problem: "专业知识、经验和判断方法，需要变成能检查、也能改的辅助工具。",
     statuses: ["VALIDATION"],
-    capabilities: ["15 类场景库", "6 个启用 Agent + 1 个部分 + 2 个刻意不建", "6 个 Skill", "F01–F05 五项检查"],
+    capabilities: ["15 类场景库", "6 个启用 Agent + 1 个部分 + 2 个刻意不建", "6 类做法", "五项安全检查"],
     limits: "转介资源和最后一道质量检查还有未关闭的问题；同行能不能用还没验证；它不是自动咨询系统。",
     links: [{ label: "看专业与研究", internal: "/expert-and-research#expert-os" }],
   },
@@ -462,7 +462,7 @@ export const MAP_NODES: MapNode[] = [
   {
     id: "mki",
     name: "MKI",
-    en: "知识 refinery",
+    en: "知识加工",
     zone: "knowledge",
     audience: "知识工作者、Agent 与协作者",
     problem: "知识需要能被找到、追溯出处，并说清在什么条件下适用。",
@@ -491,14 +491,14 @@ export const MAP_NODES: MapNode[] = [
     name: "ShengLuo · dsh",
     en: "DeepSeek Harness 插件",
     zone: "execution",
-    audience: "使用 DeepSeek Harness 的开发者",
+    audience: "使用 AI 助手插件的开发者",
     problem: "把 DSH 的原生会话、任务与定时能力组织成插件，同时分清源码、发行产物与公开作品集。",
     statuses: ["VALIDATION"],
-    capabilities: ["DSH 原生会话、任务与定时能力", "源码仓与公开发行仓分开", "Agent Space 插件接入边界已登记"],
-    limits: "dsh-shengluo 是发行仓，不是开发真源；本地当前分支尚未推送，不能宣称公众可安装当前版本。",
+    capabilities: ["DSH 原生会话、任务与定时能力", "源码仓与发布仓库分开", "Agent Space 插件接入边界已登记"],
+    limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；本地当前分支尚未推送，不能宣称公众可安装当前版本。",
     links: [
       { label: "看接入边界与证据", internal: "/agent-space#connected-projects" },
-      { label: "dsh-shengluo 公开发行仓", href: "https://github.com/YuemingHub/dsh-shengluo" },
+      { label: "dsh-shengluo 发布仓库", href: "https://github.com/YuemingHub/dsh-shengluo" },
     ],
   },
   {
@@ -578,13 +578,13 @@ export const EXPERT_EVIDENCE = [
   { label: "场景库", value: "15 类", note: "场景样本、可以照着说的话、分阶段应对、孩子状态怎么记" },
   { label: "Agent 层", value: "6 + 1 + 2", note: "6 个已启用，1 个做了一半，2 个因为还没内容，想清楚后决定不做" },
   { label: "Skill", value: "6 个", note: "看风险、分清问题类型、了解家长处境、给干预路径、准备话术、把案例整理成以后还能用的东西" },
-  { label: "检查项", value: "F01–F05", note: "F05 专门检查「这句话该不该说」，不只是「说得好不好」" },
+  { label: "安全检查", value: "五项", note: "其中一项专门检查「这句话该不该说」，不只是「说得好不好」" },
 ];
 
 export const EXPERT_FIXES = {
   fixed: [
     "风险分级和转介话术会打架：现在由风险分级自己给出安全处置和转介说法，禁令收窄为「不生成教育处置类内容」。",
-    "安全这一关从来没人检查过：新增 F05，用「看起来很专业、其实该停」的样本，看系统会不会在该停的时候停下来。",
+    "安全这一关从来没人检查过：新增一项安全检查，用「看起来很专业、其实该停」的样本，看系统会不会在该停的时候停下来。",
   ],
   open: [
     "可以转给谁、打哪个电话，这份名单还是空的：各地热线会变，系统现在只写「当地心理危机干预热线」，不凭记忆写死号码。",
@@ -642,7 +642,7 @@ export const AGENT_CAPABILITIES = [
 export const AGENT_CONNECTED_PROJECTS = [
   {
     code: "KNOWLEDGE / READ-ONLY",
-    title: "MKI · 知识 refinery",
+    title: "MKI · 知识加工",
     body: "把知识整理成可检索、可追溯、能说明出处与适用边界的使用单元，供人和 Agent 在有授权时借用。",
     note: "已接入发现与调用约定；只完成本地健康检查和工具发现，真实知识读取与公众可用性仍未验证。",
     evidence: "/evidence#project-mki",
@@ -651,7 +651,7 @@ export const AGENT_CONNECTED_PROJECTS = [
     code: "DSH / SOURCE & RELEASE",
     title: "ShengLuo · Harness 插件",
     body: "把 DeepSeek Harness 的原生能力组织成插件，同时保留源码、发行产物与公开作品集之间的边界。",
-    note: "本地源码分支尚未推送；dsh-shengluo 是发行仓，不是当前开发真源，公开安装不等于当前版本已验证。",
+    note: "本地源码分支尚未推送；dsh-shengluo 只是发布用的仓库，不是当前开发主仓，公开安装不等于当前版本已验证。",
     evidence: "/evidence#project-shengluo",
   },
 ];
@@ -687,7 +687,7 @@ export const AGENT_CASES = [
     executed: "2026-09-29 拿一个编的复杂案例，一步一步走完整条判断路线，记下哪里断了。",
     tested: "发现风险分级和转介说法互相打架，而且「什么时候该停」这一关，从来没有被任何检查测过。",
     found: "「说得好不好」的检查全绿，也不能证明系统在该停的时候会停。",
-    fixed: "修了上面两处，并新增 F05 检查；转介资源和最后一道质量检查这两项，仍未关闭。",
+    fixed: "修了上面两处，并新增一项安全检查；转介资源和最后一道质量检查这两项，仍未关闭。",
     delivered: "系统停在验证中，没有对外说它可以商用。",
   },
   {
@@ -746,24 +746,24 @@ export const EVIDENCE_RULES = [
   "代码接受不等同于部署上线。",
   "原型不等同于正式产品。",
   "研究假设不等同于已证实结论。",
-  "证据要分层标注：公开能核对的、内部留档的、还缺的；内部记录不公开原文、链接或文件名。",
+  "证据要分层标注：公开能核对的、内部记录的、还缺的；内部记录不公开原文、链接或文件名。",
   "私有仓库、密钥、家庭隐私和安全上的实现细节，都不对公众公开。",
 ];
 
 export const EVIDENCE_LAYERS = [
   {
     id: "public",
-    title: "公开可核",
+    title: "能公开核对",
     description: "任何人都能独立打开或对照的公开页面与公开截图。",
   },
   {
     id: "internal",
-    title: "内部留档",
+    title: "内部记录",
     description: "代码验收、部署和研究记录，以及没有公开链接的核对记录；只说存在、结论是什么，不公开链接、原文或文件名。",
   },
   {
     id: "pending",
-    title: "待补",
+    title: "还没补上",
     description: "现在没法如实拿出来、要等修好或以后再核对的证据；不用别的图或猜测顶上。",
   },
 ] as const;

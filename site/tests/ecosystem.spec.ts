@@ -27,7 +27,7 @@ test("体系图包含 MKI 与 dsh ShengLuo，并保留验证边界", async ({ pa
   await expect(shengluo).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".panel-title")).toHaveText("ShengLuo · dsh");
   await expect(page.locator(".panel-statuses")).toContainText("VALIDATION");
-  await expect(page.locator(".map-panel")).toContainText("dsh-shengluo 是发行仓，不是开发真源");
+  await expect(page.locator(".map-panel")).toContainText("dsh-shengluo 只是发布用的仓库，不是开发主仓");
   await expect(page.locator(".map-panel")).toContainText("不能宣称公众可安装当前版本");
 
   const layout = await page.locator(".map-canvas").evaluate((canvas) => {
@@ -52,12 +52,8 @@ test("体系图包含 MKI 与 dsh ShengLuo，并保留验证边界", async ({ pa
   await page.locator(".map-layout").screenshot({ path: testInfo.outputPath("ecosystem-mki-shengluo.png") });
 });
 
-test("首页缩略体系图与完整关系图使用同一份节点清单", async ({ page }) => {
+test("首页不再嵌入体系图，改为链接到体系页", async ({ page }) => {
   await page.goto("/ming/", { waitUntil: "networkidle" });
-  await expect(page.locator(".atlas-row")).toHaveCount(5);
-  await expect(page.locator(".atlas-dots i")).toHaveCount(12);
-  await expect(page.locator(".atlas-row").filter({ hasText: "研究与知识" })).toContainText("MKI");
-  await expect(page.locator(".atlas-row").filter({ hasText: "研究与知识" }).locator(".atlas-dots i")).toHaveCount(4);
-  await expect(page.locator(".atlas-row").filter({ hasText: "连接与执行" })).toContainText("ShengLuo · dsh");
-  await expect(page.locator(".atlas-row").filter({ hasText: "连接与执行" }).locator(".atlas-dots i")).toHaveCount(2);
+  await expect(page.locator(".atlas")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "一张图看全" }).first()).toBeVisible();
 });

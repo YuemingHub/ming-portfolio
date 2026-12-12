@@ -1,16 +1,23 @@
 export const ROUTES = [
   {
     path: "/",
-    title: "让生命与世界更好地连接 · YUE MING ECOSYSTEM",
-    h1: "让生命与世界更好地连接。",
+    title: "月明｜家庭生命成长 · YUE MING ECOSYSTEM",
+    h1: "月明｜家庭生命成长",
     canonical: "https://ymai.me/",
-    images: 3,
+    images: 1,
   },
   {
     path: "/ecosystem",
     title: "体系总览 · YUE MING ECOSYSTEM",
-    h1: "这些项目不是孤立的，它们共同构成一套体系。",
+    h1: "这些事，是连在一起的。",
     canonical: "https://ymai.me/ecosystem",
+    images: 0,
+  },
+  {
+    path: "/lineage",
+    title: "体系脉络 · YUE MING ECOSYSTEM",
+    h1: "这些事，是一条线。",
+    canonical: "https://ymai.me/lineage",
     images: 0,
   },
   {
@@ -37,7 +44,7 @@ export const ROUTES = [
   {
     path: "/agent-space",
     title: "Agent Space · YUE MING ECOSYSTEM",
-    h1: "让 AI 与人的真实目标，持续发生作用。",
+    h1: "AI 现在能帮我做什么，不能做什么。",
     canonical: "https://ymai.me/agent-space",
     images: 0,
   },
