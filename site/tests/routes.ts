@@ -9,7 +9,7 @@ export const ROUTES = [
   {
     path: "/ecosystem",
     title: "体系总览 · YUE MING ECOSYSTEM",
-    h1: "这些事，为什么放在一起。",
+    h1: "这些事，是连在一起的。",
     canonical: "https://ymai.me/ecosystem",
     images: 0,
   },
@@ -37,7 +37,7 @@ export const ROUTES = [
   {
     path: "/expert-and-research",
     title: "专业与研究 · YUE MING ECOSYSTEM",
-    h1: "我的研究和书，现在到哪一步。",
+    h1: "专业判断需要依据，也需要允许修正。",
     canonical: "https://ymai.me/expert-and-research",
     images: 0,
   },
