@@ -4,7 +4,7 @@ import type { MapNode } from "@/site/types";
 
 function zoneLabel(nodes: MapNode[]) {
   const statuses = [...new Set(nodes.flatMap((node) => node.statuses))];
-  return `${nodes.length} 个节点 · ${statuses.map((status) => STATUS_META[status].label).join(" + ")}`;
+  return `${nodes.length} 个节点 · ${statuses.map((status) => STATUS_META[status].zh).join(" + ")}`;
 }
 
 export function Atlas() {
@@ -30,7 +30,7 @@ export function Atlas() {
                   <i
                     key={node.id}
                     className={`dot dot-${node.statuses[0].toLowerCase()}`}
-                    title={`${node.name}：${node.statuses.join(" / ")}`}
+                    title={`${node.name}：${node.statuses.map((status) => STATUS_META[status].zh).join(" / ")}`}
                   />
                 ))}
                 <small>{zoneLabel(nodes)}</small>

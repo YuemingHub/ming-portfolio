@@ -7,7 +7,7 @@ import type { Status } from "@/site/types";
 const KIND_LABEL = {
   public: "公开页",
   screenshot: "截图",
-  "private-doc": "内部留档",
+  "private-doc": "内部记录",
   measurement: "核对记录",
   pending: "待补",
 } as const;
@@ -48,8 +48,8 @@ export function EvidencePage() {
           <SectionHeading
             index="01"
             kicker="SEVEN STATUSES"
-            title={<>七种状态，彼此不能替代。</>}
-            lede="测试通过、代码接受、原型可运行、公开页可访问、研究有假设，都不是同一件事。"
+            title={<>七种进度，彼此不能替代。</>}
+            lede="能打开、代码验收、原型、验证中、研究中、暂不发布、还没实现——不是同一件事，分开标。"
           />
           <div className="status-legend">
             {STATUS_ORDER.map((status) => {
@@ -74,8 +74,8 @@ export function EvidencePage() {
           <SectionHeading
             index="02"
             kicker="EVIDENCE LAYERS"
-            title={<>证据分三层：公开可核、内部留档、待补。</>}
-            lede="三层不能互相替代。内部记录只说明「有这件事、结论是什么」；拿不出正常证据时，就标成「待补」，不拿别的东西顶上。"
+            title={<>证据分三层：能公开核对、内部记录、还没补上。</>}
+            lede="三层不能互相替代。内部记录只说明「有这件事、结论是什么」；拿不出正常证据时，就标成「还没补上」，不拿别的东西顶上。"
           />
           <div className="evidence-layers">
             {EVIDENCE_LAYERS.map((layer) => (
@@ -97,7 +97,7 @@ export function EvidencePage() {
             index="03"
             kicker="PROJECT STATUS TABLE"
             title={<>项目状态表。</>}
-            lede="筛选只改变看到哪些，不改变状态。每条记录都写清限制；公开页能打开，不等于登录后的功能也验证过。"
+            lede="第一次来可以跳过这张表：先看首页和三个空间，需要核对细节时再回来。筛选只改变看到哪些，不改变状态；公开页能打开，不等于登录后的功能也验证过。"
           />
 
           <div className="filter-bar" role="group" aria-label="按状态筛选项目">
@@ -117,7 +117,7 @@ export function EvidencePage() {
                 aria-pressed={filter === status}
                 onClick={() => setFilter(status)}
               >
-                {status} <span>{STATUS_COUNTS[status]}</span>
+                {STATUS_META[status].zh} <span>{STATUS_COUNTS[status]}</span>
               </button>
             ))}
           </div>
@@ -137,8 +137,8 @@ export function EvidencePage() {
                   <th scope="col">已有能力</th>
                   <th scope="col">当前状态</th>
                   <th scope="col">证据</th>
-                  <th scope="col">核对日期</th>
-                  <th scope="col">限制 / 不能宣称</th>
+                  <th scope="col">上次核对</th>
+                  <th scope="col">还没做到 / 不能保证</th>
                 </tr>
               </thead>
               <tbody>
@@ -207,8 +207,8 @@ export function EvidencePage() {
                       </ul>
                     </dd>
                   </div>
-                  <div><dt>核对日期</dt><dd>{project.verified}</dd></div>
-                  <div><dt>限制 / 不能宣称</dt><dd>{project.limits}</dd></div>
+                  <div><dt>上次核对</dt><dd>{project.verified}</dd></div>
+                  <div><dt>还没做到 / 不能保证</dt><dd>{project.limits}</dd></div>
                 </dl>
               </article>
             ))}

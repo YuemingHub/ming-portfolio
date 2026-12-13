@@ -1,5 +1,4 @@
-import { ArrowLink, BrowserFrame, PageHeader, SectionHeading, StatusPill } from "@/components/Chrome";
-import { Link } from "@/site/router";
+import { ArrowLink, BrowserFrame, PageHeader, StatusPill } from "@/components/Chrome";
 
 const FAMILY_FEATURES = [
   { label: "今天", body: "正在发生的生活。" },
@@ -36,7 +35,7 @@ export function SpacesPage() {
       <PageHeader
         kicker="THREE SPACES · 三个空间"
         title={<>人的生活，<br />不是一个单独的问题。</>}
-        lede="家庭、自己、世界，是同一个人的三个生活方向。三个空间不是三个孤立的 AI 聊天窗口；它们目前也还没有统一登录、共享数据或共享记忆。"
+        lede="家庭、自己、世界，是同一个人的三个生活方向；三个入口目前各自独立，没有统一登录或共享数据。"
         meta={["Family Space · ymai.love", "Self Space · ymai.me", "World Space · ymai.fun"]}
       />
 
@@ -71,11 +70,6 @@ export function SpacesPage() {
             ))}
           </div>
 
-          <div className="callout-row">
-            <p className="callout"><span>重要的事会被记住。</span>愿意留下的事，和后来发生的变化，会慢慢连在一起。以后再回来，不必每次都从头讲起。</p>
-            <p className="callout"><span>理解错了，也可以纠正。</span>事实与理解尽量分开；家长明确纠正后的说法，可以推翻系统过去的理解。</p>
-            <p className="callout"><span>当前边界。</span>这次只核对了公开入口；企业微信入口的线上服务群能不能用，这次没有核对。</p>
-          </div>
         </div>
       </section>
 
@@ -117,11 +111,6 @@ export function SpacesPage() {
             </div>
           </div>
 
-          <div className="callout-row">
-            <p className="callout"><span>它不定义你是谁。</span>不替你决定人生，也不把一次对话变成永久结论。</p>
-            <p className="callout"><span>它不替代专业帮助。</span>需要医疗或心理治疗时，请找相应的人；这里只是给你一个整理自己的地方。</p>
-            <p className="callout"><span>当前边界。</span>对话和长期记忆要登录之后才看得到；这次没有账号，所以不对登录后的体验下结论。</p>
-          </div>
         </div>
       </section>
 
@@ -172,31 +161,10 @@ export function SpacesPage() {
             </div>
           </div>
 
-          <div className="callout-row">
-            <p className="callout"><span>不是 AI 工具大全。</span>核心不是收藏，而是选一个当前最值得开始的入口，然后真的动手。</p>
-            <p className="callout"><span>不是课程平台。</span>它借用世界上已有的免费、中文、手机可用的工具，不要求用户先学会一整套知识。</p>
-            <p className="callout"><span>当前边界。</span>这里只是指路的公开页面；第三方工具每 90 天要重新看一次，失效或涨价不由本站控制。</p>
-          </div>
         </div>
       </section>
 
-      <section className="section section-boundary">
-        <div className="shell boundary-grid">
-          <SectionHeading
-            index="04"
-            kicker="SHARED BOUNDARY"
-            title={<>三个入口，三种生活方向；<br />目前还不是一套互通系统。</>}
-          />
-          <div className="boundary-copy">
-            <p>三个空间现在各自独立：没有统一登录，也不共享数据、记忆、上下文或运行系统。</p>
-            <p>它们来自同一个关于人的想法，只是现在还各自独立。</p>
-            <div className="boundary-actions">
-              <Link to="/ecosystem" className="btn btn-ghost">回到体系图看连接线</Link>
-              <Link to="/evidence" className="btn btn-primary">查看状态与证据</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+
     </>
   );
 }

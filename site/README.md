@@ -1,8 +1,8 @@
 # YUE MING ECOSYSTEM · 作品集源码
 
-**正式入口：<https://ymai.me/ming/>**
+**正式入口：<https://ymai.me/>**
 
-这是 `ming-portfolio` 的静态站点源码。构建产物部署在 `/ming/` 子路径；同一份构建也适用于 GitHub Pages 备份入口 `/ming-portfolio/`。
+这是 `ming-portfolio` 的静态站点源码。2026-11-03 起正式入口为根路径；同一份构建也适用于 `/ming/` 历史入口、GitHub Pages 备份入口与其它子路径。
 
 ## 运行
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-默认地址 <http://127.0.0.1:5173/>，子路径为 <http://127.0.0.1:5173/ming/>。
+默认地址 <http://127.0.0.1:5173/>；同一份构建也可在 `/ming/` 子路径下运行。
 
 ## 构建
 
@@ -23,11 +23,12 @@ npm run build
 
 构建产物在 `dist/`。资源使用相对路径（`vite.config.ts` 中 `base: "./"`），运行时根据地址识别 `/ming/`、`/ming-portfolio/` 或根路径；同一份产物不需要为不同入口分别构建。
 
-部署要求：
+部署要求（与根目录 `README.md`、`deploy/README.md` 一致）：
 
-- `/ming/` 必须由独立的静态目录承载，不能被 Self Space 的 SPA fallback 接管。
-- `/ming` 无尾斜杠应 301 到 `/ming/`；深链尾斜杠应 301 到无尾斜杠形式。
-- 不修改 ymai.me 根站路由，不接管 `/gui/_next/` 等现有资源路径。
+- 作品集由根路径静态目录承载；Self Space 由 `/gui/` 独立目录承载，两者互不接管。
+- `/ming` 与 `/ming/*` 301 到根路径对应地址；深链尾斜杠 301 到无尾斜杠形式。
+- 根目录保存可直接静态托管的构建结果，必须与 `site/dist` 一致（CI 校验）。
+- 不修改 `/api/`、`/health`、`/api/wechat`；发布动作（nginx / DNS / 证书）需单独授权。
 
 ## 结构
 
@@ -39,4 +40,4 @@ npm run build
 
 ## 数据边界
 
-站点只展示公开页与内部记录支持的结论，不包含真实家庭数据、私有仓库链接或内部工程材料。Self Space 截图标记为 `EVIDENCE_PENDING`，等待独立修复后补拍。详见站点 `/evidence` 页面。
+站点只展示公开页与内部记录支持的结论，不包含真实家庭数据、私有仓库链接或内部工程材料。Self Space 截图已于 2026-11-03 修复并补拍。详见站点 `/evidence` 页面。

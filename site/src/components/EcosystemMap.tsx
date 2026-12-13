@@ -89,7 +89,7 @@ const EDGES = [
     number: "10",
     kind: "dashed",
     d: "M1130 448 C1100 448 1100 410 1130 394",
-    label: "ShengLuo ↔ Agent Space：DSH 插件接入边界已登记，发行仓不是开发真源，当前版本公开可用未验证",
+    label: "ShengLuo ↔ Agent Space：AI 助手插件已经接上，但发布用的仓库不是开发主仓，当前版本能不能公开安装还没验证",
   },
 ];
 
