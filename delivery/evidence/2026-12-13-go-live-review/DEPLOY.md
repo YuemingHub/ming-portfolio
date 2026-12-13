@@ -31,3 +31,7 @@
 ## 走查结论
 
 上线前走查见 [AUDIT.md](AUDIT.md)：Blocker 0；Major 2 已修复（线性脉络页、ShengLuo 过时证据）；Minor 1 为本地 Firefox 用例超时抖动，单独重跑与 CI 均通过。全量 Playwright 101 条通过。
+## 原始输出
+
+- 生产双验收原始输出：[production-verification.log](production-verification.log)（`verify-root` 34/34 + `render-check` 9/9，0 FAIL）。
+- 生产首页截图：`screens/prod-1440-home.png`、`screens/prod-390-home.png`（2026-12-13 发布后实拍）。
