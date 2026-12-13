@@ -284,10 +284,10 @@ export const PROJECTS: Project[] = [
       { label: "私有源码与本地产品分支：已核对", kind: "private-doc" },
       { label: "dsh-shengluo 发布仓库", kind: "public", href: "https://github.com/YuemingHub/dsh-shengluo" },
       { label: "ShengLuo 源码仓：访问受限", kind: "pending", href: "https://github.com/YuemingHub/ShengLuo" },
-      { label: "当前分支已推送且远端可恢复：待核实", kind: "pending" },
+      { label: "当前检出分支快照已推送为私有备份分支；远端可恢复：已核对（2026-12-10）", kind: "measurement" },
     ],
-    verified: "2026-11-25",
-    limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；本地当前分支尚未推送，公开源码与发布说明也不可访问。不能据此宣称公众可安装当前版本。",
+    verified: "2026-12-10",
+    limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；开发分支仍未推送为正式分支；2026-12-10 的工作树快照已备份到私有远端。公开源码与发布说明仍不可访问，不能据此宣称公众可安装当前版本。",
     route: "/agent-space#connected-projects",
   },
   {
@@ -495,7 +495,7 @@ export const MAP_NODES: MapNode[] = [
     problem: "把 DSH 的原生会话、任务与定时能力组织成插件，同时分清源码、发行产物与公开作品集。",
     statuses: ["VALIDATION"],
     capabilities: ["DSH 原生会话、任务与定时能力", "源码仓与发布仓库分开", "Agent Space 插件接入边界已登记"],
-    limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；本地当前分支尚未推送，不能宣称公众可安装当前版本。",
+    limits: "dsh-shengluo 只是发布用的仓库，不是开发主仓；开发分支仍未推送为正式分支。工作树快照已备份到私有远端（2026-12-10），不能据此宣称公众可安装当前版本。",
     links: [
       { label: "看接入边界与证据", internal: "/agent-space#connected-projects" },
       { label: "dsh-shengluo 发布仓库", href: "https://github.com/YuemingHub/dsh-shengluo" },
@@ -651,7 +651,7 @@ export const AGENT_CONNECTED_PROJECTS = [
     code: "DSH / SOURCE & RELEASE",
     title: "ShengLuo · Harness 插件",
     body: "把 DeepSeek Harness 的原生能力组织成插件，同时保留源码、发行产物与公开作品集之间的边界。",
-    note: "本地源码分支尚未推送；dsh-shengluo 只是发布用的仓库，不是当前开发主仓，公开安装不等于当前版本已验证。",
+    note: "开发分支仍未推送为正式分支；2026-12-10 的工作树快照已备份到私有远端。dsh-shengluo 只是发布用的仓库，不是当前开发主仓，公开安装不等于当前版本已验证。",
     evidence: "/evidence#project-shengluo",
   },
 ];

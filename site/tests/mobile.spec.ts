@@ -64,7 +64,7 @@ test("手机 390 · 体系图列出 MKI 与 dsh ShengLuo", async ({ page }) => {
   await page.locator(".map-mobile-node").filter({ hasText: "ShengLuo · dsh" }).click();
   await expect(page.locator(".panel-title")).toHaveText("ShengLuo · dsh");
   await expect(page.locator(".panel-statuses")).toContainText("正在验证");
-  await expect(page.locator(".map-panel")).toContainText("不能宣称公众可安装当前版本");
+  await expect(page.locator(".map-panel")).toContainText("不能据此宣称公众可安装当前版本");
 
   const layout = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,

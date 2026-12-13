@@ -84,7 +84,7 @@ test("旅程 5 · 技术评估者：核对 MKI 与 ShengLuo 的接入边界", as
 
   await page.locator(".connected-card").nth(0).getByRole("link", { name: "查看证据与限制" }).click();
   await expect(page).toHaveURL(/\/ming\/evidence#project-mki$/);
-  await expect(page.locator(".evidence-layer > b")).toHaveText(["9", "35", "3"]);
+  await expect(page.locator(".evidence-layer > b")).toHaveText(["9", "36", "2"]);
   const mki = page.locator("#project-mki");
   await expect(mki).toContainText("MKI");
   await expect(mki).toContainText("不能宣称公众可用或已被真实采用");
