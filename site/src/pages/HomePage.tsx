@@ -49,7 +49,7 @@ export function HomePage() {
         <div className="shell hero-v3">
           <div className="hero-main">
             <p className="hero-kicker">
-              <span>月明 · 家庭教育一线</span>
+              <span>月明 · 35 岁 · 西安 · 家庭教育一线</span>
               <span>个人作品集 · 2026.12</span>
             </p>
             <h1 className="hero-name">
@@ -60,7 +60,7 @@ export function HomePage() {
               从真实家庭出发，理解生命如何成长，<br className="wide-break" />并用 AI 把理解变成现实中的支持。
             </p>
             <p className="hero-subclaim">
-              2016 年起在家庭教育一线。做过学习力课程、入户家访、家长长期支持；现在把十年一线经验，做成研究、知识和产品。
+              2016 年起在家庭教育一线，累计服务 2000+ 家庭、整理 33,488 条家长问题。做过学习力课程、入户家访、家长长期支持；现在把十年一线经验，做成研究、知识和产品。
             </p>
             <p className="hero-quote">「先看现场，再讲道理。」</p>
             <div className="hero-actions">
