@@ -538,3 +538,36 @@ nginx 配置未改、未 reload、未 restart；Self Space `/gui/`、`/ming` 跳
 - 不删除 `20261213-go-live`、`20261125-ecosystem-2023` 与任何更早 release。
 
 详见 [`06-回滚方案`](06-回滚方案.md) §18。
+
+## 19. 首页补入 Owner 已批准公开的事实（2026-12-18）
+
+### 19.1 变更范围
+
+只替换作品集静态内容与构建产物，nginx 配置未改、未 reload、未 restart：
+
+- Owner 2026-12-18 回复 `2000+ 家庭 / 33,488 条家长问题 / 35 岁西安` 可公开；
+- 首页首屏 kicker 改为「月明 · 35 岁 · 西安 · 家庭教育一线」；首屏副句加入「累计服务 2000+ 家庭、整理 33,488 条家长问题」；
+- 根目录构建产物同步：JS 新哈希 `index-BWFvu3uo.js`（CSS 哈希未变 `index-BV_trHZN.css`）；附三宽度截图。
+
+### 19.2 发布与验证
+
+| 项目 | 读数 |
+| --- | --- |
+| 提交 | PR #12 合并提交 `eec25dc`；CI 三项检查全部通过（Build+Playwright 3m19s） |
+| 发布 | `20261218-owner-facts`；`current` 原子切换；未 reload、未 restart |
+| 生产产物 | 根 `index.html` 2608B / `c87411d46e7c`；JS `index-BWFvu3uo.js` / `5b102c70c3df`；CSS `index-BV_trHZN.css` / `f8669011aa2d`；12 个文件逐个 sha256 一致 |
+| 旧资源 | 上一版 JS `index-BQ9SBSie.js` 仍 200（282945B）；CSS 同名 `index-BV_trHZN.css` |
+| 路由回归 | 公网 `verify-root.mjs post` 34/34；根路径字节与预期发布产物一致 |
+| 浏览器回归 | 公网 `render-check` 9/9；8 路由图片失败 0、console 0、请求失败 0；手机 390 溢出 0 |
+| 线上文案 | Chromium 实读：kicker「月明 · 35 岁 · 西安 · 家庭教育一线」；副句含「累计服务 2000+ 家庭、整理 33,488 条家长问题」 |
+| Self Space | `/gui/` 21361B / `564a76ed4b5c`、`/gui/space/` 11117B / `3fd6452c65a4`，与基线一致 |
+| 健康检查 | `/health` 241B / `18368bb5ebd1`，与部署前基线一致 |
+
+### 19.3 回滚点
+
+- 内容：把 `current` 切回 `20261213-go-live`；不需要 reload nginx。
+- 不删除 `20261218-owner-facts`、`20261213-go-live` 与任何更早 release。
+
+详见 [`06-回滚方案`](06-回滚方案.md) §19。
+
+详见 [`06-回滚方案`](06-回滚方案.md) §18。
