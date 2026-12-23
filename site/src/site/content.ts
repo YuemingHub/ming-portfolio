@@ -15,7 +15,8 @@ export const SITE = {
 };
 
 /* 两站片源各自只维护这一份映射（地址、封面与文字摘要）。
-   本地候选期的视频文件放在 public/media-local/，不进版本库、不推远端。 */
+   封面随站点在 public/media/films/；视频放 site/media-src/films/（不进版本库），
+   部署时复制到发布目录的 media/films/。 */
 export type FilmId = "career" | "family";
 
 export type Film = {
@@ -33,8 +34,8 @@ export const FILMS: Record<FilmId, Film> = {
   career: {
     id: "career",
     title: "从真实家庭出发",
-    src: "/media-local/career-film.mp4",
-    poster: "/media-local/career-poster.jpg",
+    src: "/media/films/career-film.mp4",
+    poster: "/media/films/career-poster.jpg",
     posterAlt: "《从真实家庭出发》片头画面：一家人围坐在桌边学习。",
     width: 1920,
     height: 1080,
@@ -44,8 +45,8 @@ export const FILMS: Record<FilmId, Film> = {
   family: {
     id: "family",
     title: "Family Space 产品片",
-    src: "/media-local/family-film.mp4",
-    poster: "/media-local/family-poster.jpg",
+    src: "/media/films/family-film.mp4",
+    poster: "/media/films/family-poster.jpg",
     posterAlt: "《Family Space 产品片》片头画面：父亲陪女儿画画。",
     width: 1080,
     height: 1920,
