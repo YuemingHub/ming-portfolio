@@ -14,21 +14,18 @@ export const SITE = {
   note: "项目状态以每条记录标注的核对日期为准。没有标“公开页已确认”的能力，不当作已经上线。",
 };
 
-/* 两站片源各自只维护这一份映射（地址、封面、时长与字幕状态）。
+/* 两站片源各自只维护这一份映射（地址、封面与文字摘要）。
    本地候选期的视频文件放在 public/media-local/，不进版本库、不推远端。 */
 export type FilmId = "career" | "family";
 
 export type Film = {
   id: FilmId;
   title: string;
-  role: string;
   src: string;
   poster: string;
   posterAlt: string;
   width: number;
   height: number;
-  durationLabel: string;
-  captions: string;
   summary: string;
 };
 
@@ -36,28 +33,22 @@ export const FILMS: Record<FilmId, Film> = {
   career: {
     id: "career",
     title: "从真实家庭出发",
-    role: "事业片 · 横屏",
     src: "/media-local/career-film.mp4",
     poster: "/media-local/career-poster.jpg",
     posterAlt: "《从真实家庭出发》片头画面：一家人围坐在桌边学习。",
     width: 1920,
     height: 1080,
-    durationLabel: "1 分 34 秒",
-    captions: "无独立字幕轨；关键句以画面内嵌字幕呈现（抽帧可见）。",
     summary:
       "片子从一家人围坐的真实场景开始，依次谈月明长期的家庭教育一线积累、知识整理、智能连接和真实应用。",
   },
   family: {
     id: "family",
     title: "Family Space 产品片",
-    role: "竖屏 · 家明",
     src: "/media-local/family-film.mp4",
     poster: "/media-local/family-poster.jpg",
     posterAlt: "《Family Space 产品片》片头画面：父亲陪女儿画画。",
     width: 1080,
     height: 1920,
-    durationLabel: "3 分 36 秒",
-    captions: "没有独立字幕轨；抽检画面未见内嵌字幕，信息在应用界面和片头文案里。",
     summary:
       "片子从一位父亲陪女儿画画的日常开始，随后用 Family Space「今天」里的真实对话记录，展示一家人怎样把发生过的对话留下来、再回来接着聊。",
   },

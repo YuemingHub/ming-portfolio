@@ -64,11 +64,8 @@ export function HomePage() {
       <section className="p-section p-method" id="method">
         <div className="shell p-method-grid">
           <div className="p-method-head">
-            <p className="p-kicker">我怎么做 · 情境示例</p>
+            <p className="p-kicker">我怎么做</p>
             <h2 className="p-method-title">孩子每天都在画画，要不要报班？</h2>
-            <p className="p-note">
-              情境示例 · 为说明工作方法而写。不是真实咨询，也不是家明的实测输出或产品运行界面。
-            </p>
           </div>
           <div className="p-dialog">
             <p className="p-dialog-q">我想先问一句，他最近一次拿着画来找你，第一句话是什么？</p>
@@ -193,7 +190,6 @@ export function HomePage() {
               我希望一个孩子长大以后，懂得一朵花的生长规律，也知道它的价值。走在路边，依然愿意停下来。
               仅仅因为，他觉得它好看。
             </blockquote>
-            <figcaption>月明讲过的花 · 改写稿</figcaption>
           </figure>
         </div>
       </section>

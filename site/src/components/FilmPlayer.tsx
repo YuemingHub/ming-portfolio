@@ -17,7 +17,6 @@ function FilmNotes({ film }: { film: Film }) {
     <details className="p-film-summary">
       <summary>片子讲什么</summary>
       <p>{film.summary}</p>
-      <p className="p-note">字幕：{film.captions} 时长约 {film.durationLabel}。</p>
     </details>
   );
 }
@@ -44,7 +43,7 @@ export function FilmPlayer({
         <button
           type="button"
           className="p-film-cover"
-          aria-label={`播放《${film.title}》，${film.durationLabel}`}
+          aria-label={`播放《${film.title}》`}
           onClick={() => setState("ready")}
         >
           <img
@@ -56,10 +55,6 @@ export function FilmPlayer({
             decoding="async"
           />
           <span className="p-film-play" aria-hidden="true">▶</span>
-          <span className="p-film-meta">
-            《{film.title}》
-            <span className="p-film-duration">{film.role} · {film.durationLabel}</span>
-          </span>
         </button>
       )}
 
