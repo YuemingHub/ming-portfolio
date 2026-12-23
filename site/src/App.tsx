@@ -10,12 +10,13 @@ import { InstitutionPage } from "@/pages/InstitutionPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { SpacesPage } from "@/pages/SpacesPage";
 import { canonicalFor } from "@/site/base";
+import { SITE } from "@/site/content";
 import { useLocation } from "@/site/router";
 
 const ROUTES: Record<string, { title: string; description: string; element: () => ReactNode }> = {
   "/": {
-    title: "月明｜家庭生命成长",
-    description: "月明：2016 年起在家庭教育一线。从真实家庭出发，理解生命如何成长，并用 AI 把理解变成现实中的支持。",
+    title: SITE.title,
+    description: SITE.description,
     element: () => <HomePage />,
   },
   "/ecosystem": {
@@ -71,7 +72,11 @@ export default function App() {
   const route = ROUTES[path];
 
   useEffect(() => {
-    const title = route ? `${route.title} · ${TITLE_SUFFIX}` : `页面未找到 · ${TITLE_SUFFIX}`;
+    const title = route
+      ? route.title === SITE.title
+        ? route.title
+        : `${route.title} · ${TITLE_SUFFIX}`
+      : `页面未找到 · ${TITLE_SUFFIX}`;
     const description = route?.description ?? FALLBACK_DESCRIPTION;
     const canonical = canonicalFor(path);
     document.title = title;

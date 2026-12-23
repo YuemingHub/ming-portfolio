@@ -24,3 +24,6 @@ _local/
 .DS_Store
 .qoder-sites/
 .qoder-sites.json
+
+# Issue #190 影片部署源：视频不进版本库，发布时复制到 media/films/
+site/media-src/

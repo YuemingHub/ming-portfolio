@@ -1,16 +1,17 @@
 export const PRIMARY_NAV = [
-  { path: "/", label: "首页", en: "HOME" },
-  { path: "/spaces", label: "三个空间", en: "THREE SPACES" },
-  { path: "/expert-and-research", label: "研究与书", en: "EXPERTISE & RESEARCH" },
-  { path: "/evidence", label: "做到哪一步", en: "EVIDENCE" },
+  { path: "/#story", label: "我的故事", en: "STORY" },
+  { path: "/#method", label: "我怎么做", en: "HOW I WORK" },
+  { path: "/#jiaming", label: "家明", en: "JIAMING" },
+  { path: "/#contact", label: "联系我", en: "CONTACT" },
 ];
 
 export const NAV_ITEMS = [
-  { path: "/", label: "首页", en: "HOME" },
+  { path: "/#story", label: "我的故事", en: "STORY" },
+  { path: "/#method", label: "我怎么做", en: "HOW I WORK" },
+  { path: "/#jiaming", label: "家明", en: "JIAMING" },
+  { path: "/#contact", label: "联系我", en: "CONTACT" },
+  { path: "/expert-and-research", label: "我的研究与书稿", en: "RESEARCH & BOOK" },
+  { path: "/evidence", label: "项目与进展", en: "PROGRESS" },
   { path: "/ecosystem", label: "一张图看全", en: "ECOSYSTEM" },
-  { path: "/spaces", label: "三个空间", en: "THREE SPACES" },
-  { path: "/institution", label: "给机构", en: "INSTITUTION" },
-  { path: "/expert-and-research", label: "研究与书", en: "EXPERTISE & RESEARCH" },
-  { path: "/agent-space", label: "AI 怎么帮我", en: "AGENT SPACE" },
-  { path: "/evidence", label: "做到哪一步", en: "EVIDENCE" },
+  { path: "/cooperation", label: "联系与合作", en: "COOPERATION" },
 ];

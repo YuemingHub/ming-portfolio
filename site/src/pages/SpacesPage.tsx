@@ -55,9 +55,9 @@ export function SpacesPage() {
           <div className="detail-visual">
             <BrowserFrame
               src="/media/ymai-love.png"
-              alt="Family Space 公开首页实拍：深色暖调页面，标题为「这里，留给你们家。」"
+              alt="Family Space 公开首页实拍（2026-12-23）：浅色页面，标题为「每一个家，都值得被慢慢理解。」"
               url="ymai.love"
-              caption="公开首页实拍 · 2026-11-02。登录后的家庭页面与真实家庭数据不在本站展示。"
+              caption="公开首页实拍 · 2026-12-23 重新核对。登录后的家庭页面与真实家庭数据不在本站展示。"
             />
           </div>
 
