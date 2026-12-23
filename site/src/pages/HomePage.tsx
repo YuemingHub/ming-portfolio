@@ -1,179 +1,202 @@
-import { Arrow, ArrowLink, SectionHeading } from "@/components/Chrome";
+import { useState } from "react";
+import { Arrow } from "@/components/Chrome";
+import { FilmPlayer } from "@/components/FilmPlayer";
 import { Link } from "@/site/router";
-import { assetUrl } from "@/site/base";
-import { CONTACT } from "@/site/content";
+import { CONTACT, FILMS } from "@/site/content";
 
-const ENTRANCES = [
-  {
-    id: "family",
-    name: "家庭空间",
-    en: "Family Space",
-    line: "一家人每天真实发生的事，能记录、能回看；重要的事会被记住，说错了也能改。",
-    url: "https://ymai.love",
-  },
-  {
-    id: "self",
-    name: "自我空间",
-    en: "Self Space",
-    line: "整理自己、理解经历；你说，它回应，最后怎么解释由你说了算。",
-    url: "https://ymai.me/gui/",
-  },
-  {
-    id: "world",
-    name: "世界空间",
-    en: "World Space",
-    line: "不懂技术，也能选一件事，用 AI 迈出第一步；每个目标都有现成工具和第一步。",
-    url: "https://ymai.fun",
-  },
-];
+const MAILTO = `mailto:${CONTACT.email}`;
 
-const STATUS_GROUPS = [
-  {
-    title: "能打开",
-    items: ["家庭空间公开页（ymai.love）", "世界空间公开页（ymai.fun）", "这个作品集（ymai.me）"],
-  },
-  {
-    title: "研究中",
-    items: ["LRDF 理论框架", "《先看清，再伸手》：作者审阅稿，四部十一章，未出版", "作者终审与独立专业审查仍未完成"],
-  },
-  {
-    title: "内部建设",
-    items: ["MKI 知识加工", "Family Space 登录后的功能", "Agent Space 内部工作连接与治理", "机构服务系统：代码已验收，未上线"],
-  },
-];
+function CopyEmail({ email }: { email: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  return (
+    <span className="p-copy-email">
+      <a className="p-text-link" href={MAILTO}>{email}</a>
+      <button type="button" className="btn p-btn-small" onClick={handleCopy}>
+        复制邮箱
+      </button>
+      <span className="p-copy-status" aria-live="polite">
+        {status === "copied" && "邮箱已复制"}
+        {status === "failed" && "复制没成功，请长按上面的邮箱手动复制"}
+      </span>
+    </span>
+  );
+}
 
 export function HomePage() {
   return (
-    <>
-      <section className="hero hero-ink">
-        <div className="shell hero-v3">
-          <div className="hero-main">
-            <p className="hero-kicker">
-              <span>月明 · 35 岁 · 西安 · 家庭教育一线</span>
-              <span>个人作品集 · 2026.12</span>
+    <div className="p-home">
+      <section className="p-hero" id="story">
+        <div className="shell p-hero-grid">
+          <div className="p-hero-copy">
+            <p className="p-kicker">西安 · 家庭教育指导老师</p>
+            <h1 className="p-hero-title">你好，我是月明。</h1>
+            <p className="p-lede p-hero-lede">
+              我也是一位爸爸。做家庭教育这些年，我常和家长一起，把家里刚刚发生的那几分钟重新走一遍。
             </p>
-            <h1 className="hero-name">
-              <span className="hero-name-cn">月明</span>
-              <span className="hero-name-role">｜家庭生命成长</span>
-            </h1>
-            <p className="hero-claim">
-              从真实家庭出发，理解生命如何成长，<br className="wide-break" />并用 AI 把理解变成现实中的支持。
+            <p className="p-lede p-hero-questions">
+              孩子说了什么？我们听成了什么？接下来，能不能换一种回应？
             </p>
-            <p className="hero-subclaim">
-              2016 年起在家庭教育一线，累计服务 2000+ 家庭、整理 33,488 条家长问题。做过学习力课程、入户家访、家长长期支持；现在把十年一线经验，做成研究、知识和产品。
-            </p>
-            <p className="hero-quote">「先看现场，再讲道理。」</p>
-            <div className="hero-actions">
-              <a href="#entrances" className="btn btn-primary">
-                先看三个入口 <Arrow />
+            <div className="p-actions">
+              <a className="btn p-btn-primary" href="#method">
+                看我怎么做 <Arrow />
               </a>
-              <Link to="/evidence" className="btn btn-ghost">
-                看做到哪一步 <Arrow />
-              </Link>
+              <a className="btn p-btn-ghost" href="#contact">
+                联系我
+              </a>
             </div>
-            <p className="hero-coop">
-              想合作？<Link to="/cooperation">看合作方式</Link>
+          </div>
+          <div className="p-hero-film">
+            <FilmPlayer film={FILMS.career} variant="horizontal" eager />
+          </div>
+        </div>
+      </section>
+
+      <section className="p-section p-method" id="method">
+        <div className="shell p-method-grid">
+          <div className="p-method-head">
+            <p className="p-kicker">我怎么做 · 情境示例</p>
+            <h2 className="p-method-title">孩子每天都在画画，要不要报班？</h2>
+            <p className="p-note">
+              情境示例 · 为说明工作方法而写。不是真实咨询，也不是家明的实测输出或产品运行界面。
             </p>
           </div>
-          <div className="workbench" aria-label="我的工作台">
-            <article className="bench-item">
-              <p className="bench-label">书稿</p>
-              <div className="bench-paper">
-                <p className="bench-book-title">《先看清，再伸手》</p>
-                <p className="bench-book-sub">四部十一章及结语</p>
-                <p className="bench-book-status">作者审阅稿 · 未出版</p>
+          <div className="p-dialog">
+            <p className="p-dialog-q">我想先问一句，他最近一次拿着画来找你，第一句话是什么？</p>
+            <p className="p-dialog-quote">「妈妈，你猜这只小狗为什么坐在月亮上？」</p>
+            <details className="p-dialog-details">
+              <summary>我会怎么接这句话</summary>
+              <div className="p-dialog-body">
+                <p>我会先把报名的事放一放，问他，「它是怎么上去的呀？」</p>
+                <p>
+                  我们知道他画了画，还想和我们说点什么。他想学画，还是想讲故事，这一句话还看不出来。
+                </p>
+                <p>
+                  后来如果他说「我总画不好小狗跑起来的样子」，我会再问，「想自己再试试，还是一起找个人教教你？」
+                </p>
               </div>
-              <p className="bench-caption">把十年一线经验，写成家长读得懂的书。</p>
-            </article>
-            <article className="bench-item">
-              <p className="bench-label">研究</p>
-              <div className="bench-diagram" role="img" aria-label="LRDF 三项任务：接住、恢复、成熟">
-                <span>接住</span><i aria-hidden="true">→</i><span>恢复</span><i aria-hidden="true">→</i><span>成熟</span>
-                <small>LRDF · 研究中</small>
-              </div>
-              <p className="bench-caption">从真实案例里，提炼家庭支持的方法。</p>
-            </article>
-            <article className="bench-item">
-              <p className="bench-label">产品</p>
-              <div className="bench-product">
-                <img src={assetUrl("/media/ymai-love.png")} alt="Family Space 公开首页实拍：深色页面，标题为「这里，留给你们家。」" />
-              </div>
-              <p className="bench-caption">Family Space · 公开页能打开；登录后不在本站展示。</p>
-            </article>
+            </details>
+            <p className="p-dialog-close">
+              同样是画画，孩子后来告诉我们的事，会改变我下一步怎么帮他。
+            </p>
+            <p className="p-dialog-side">
+              听清楚，不等于不报班；报不报，等他把想说的说完，再一起决定。
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="section chain-band" aria-label="我怎么做">
-        <div className="shell">
-          <p className="chain-kicker">我怎么做</p>
-          <p className="chain-line">
-            先看现场，再讲道理：把真实家庭里的问题，写成研究、知识和产品。
-          </p>
-          <p className="chain-link"><ArrowLink to="/ecosystem">看完整脉络</ArrowLink></p>
+      <section className="p-section p-origin" id="origin">
+        <div className="shell p-origin-grid">
+          <div className="p-origin-head">
+            <p className="p-kicker">来路</p>
+            <h2>先是在一线，后来才做家明。</h2>
+          </div>
+          <div className="p-origin-copy">
+            <p className="p-lede">
+              2016 年，我开始教孩子怎么学习。2021 年，我进入家庭教育一线。做家访、陪家长处理一次次具体的难题，
+              我越来越关心，课上学到的东西，回到家里的那个晚上，还用得上吗？
+            </p>
+            <p className="p-lede p-origin-next">
+              <span className="p-tag">接着上面的例子</span>
+              后来我做家明，也因为一次谈话结束后，家里的日子还在继续。比如，上周我们在聊要不要报班，
+              这周才知道，他在给好朋友画一本故事书。要是只留下第一次的判断，我们就可能错过后来的他。
+            </p>
+            <div className="p-research">
+              <p>我把这些问题写进了《先看清，再伸手》。</p>
+              <p className="p-note">书稿未出版 · LRDF 研究中</p>
+              <div className="p-actions">
+                <Link className="btn p-btn-ghost" to="/expert-and-research">
+                  看研究与我写的书 <Arrow />
+                </Link>
+                <Link className="p-text-link" to="/evidence#project-book">
+                  看书稿进度与限制
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section section-entrances" id="entrances">
-        <div className="shell">
-          <SectionHeading
-            index="01"
-            kicker="OPEN ENTRANCES"
-            title={<>现在能打开的三个入口。</>}
-            lede="公开页都能打开；登录后的内容和真实家庭数据不在本站展示。"
-          />
-          <div className="entrance-grid">
-            {ENTRANCES.map((item) => (
-              <a className="entrance-card" href={item.url} key={item.id}>
-                <p className="entrance-en">{item.en}</p>
-                <h3>{item.name}</h3>
-                <p className="entrance-line">{item.line}</p>
-                <span className="entrance-status">公开页能打开 <i aria-hidden="true">↗</i></span>
+      <section className="p-section p-jiaming" id="jiaming">
+        <div className="shell p-jiaming-grid">
+          <div className="p-jiaming-intro">
+            <p className="p-kicker">家明 · Family Space</p>
+            <h2>孩子成长路上，家明一直帮你看清下一步。</h2>
+          </div>
+          <div className="p-jiaming-film">
+            <FilmPlayer film={FILMS.family} variant="vertical" />
+          </div>
+          <div className="p-jiaming-copy">
+            <p className="p-lede">
+              如果你想先把家里的一件小事说清楚，可以跟家明聊聊。过几天有了新变化，也可以带回来，
+              看看原来的理解还合不合适。
+            </p>
+            <div className="p-actions">
+              <a
+                className="btn p-btn-primary"
+                href="https://ymai.love/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                去和家明聊聊 <Arrow />
               </a>
-            ))}
+              <a className="p-text-link" href="#contact">想和月明本人谈谈</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section section-status">
+      <section className="p-section p-contact" id="contact">
         <div className="shell">
-          <SectionHeading
-            index="02"
-            kicker="WHERE THINGS STAND"
-            title={<>做到哪一步，就写哪一步。</>}
-            lede="公开页能打开，不等于登录后的功能都验证过；研究中的东西，不当作结论。"
-          />
-          <div className="status-groups">
-            {STATUS_GROUPS.map((group) => (
-              <div className="status-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+          <div className="p-contact-head">
+            <p className="p-kicker">联系我</p>
+            <h2>最后，怎么找到我。</h2>
+          </div>
+          <div className="p-contact-grid">
+            <article className="p-contact-card">
+              <p className="p-kicker">我是家长</p>
+              <p>可以先说最近一次让你不知道怎么接话的场景。</p>
+              <p className="p-note">第一次联络，不用孩子真名、学校、截图和病历。</p>
+              <div className="p-actions">
+                <a className="btn p-btn-primary" href={MAILTO}>
+                  联系月明本人
+                </a>
+                <CopyEmail email={CONTACT.email} />
               </div>
-            ))}
+            </article>
+            <article className="p-contact-card">
+              <p className="p-kicker">我想合作</p>
+              <p>
+                带来一段去掉个人信息的家长提问，我们可以一起看，哪些是事实，哪些是猜测，
+                再试写一版老师能用的回复。
+              </p>
+              <p className="p-note">也欢迎其他教育、家庭和技术方向的合作。</p>
+              <div className="p-actions">
+                <Link className="btn p-btn-ghost" to="/cooperation">
+                  看合作方式 <Arrow />
+                </Link>
+              </div>
+            </article>
           </div>
-          <p className="status-link">
-            <ArrowLink to="/evidence">每一条的核对日期和限制</ArrowLink>
-          </p>
+          <figure className="p-flower">
+            <blockquote>
+              我希望一个孩子长大以后，懂得一朵花的生长规律，也知道它的价值。走在路边，依然愿意停下来。
+              仅仅因为，他觉得它好看。
+            </blockquote>
+            <figcaption>月明讲过的花 · 改写稿</figcaption>
+          </figure>
         </div>
       </section>
-
-      <section className="section section-cooperation">
-        <div className="shell">
-          <div className="cooperation-panel">
-            <div>
-              <p className="section-kicker"><span className="section-index">03</span>COOPERATION</p>
-              <h2>如果你也在解决真实问题，<br />我们可以一起把事情做出来。</h2>
-              <p>家庭教育机构、专业工作者、技术伙伴、研究伙伴、资源与投资伙伴。合作从具体问题和小范围试点开始，而不是先承诺宏大的结果。</p>
-            </div>
-            <div className="cooperation-actions">
-              <Link to="/cooperation" className="btn btn-primary">联系与合作 <Arrow /></Link>
-              <span>公开联系通道：抖音、公众号与<a href={`mailto:${CONTACT.email}`}>邮箱 {CONTACT.email}</a></span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

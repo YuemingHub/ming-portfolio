@@ -16,13 +16,13 @@ export function Mark({ className = "" }: { className?: string }) {
 }
 
 export function SiteHeader() {
-  const { path } = useLocation();
+  const { path, hash } = useLocation();
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
   useEffect(() => {
     setOpen(false);
-  }, [path]);
+  }, [path, hash]);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
@@ -32,31 +32,31 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link to="/" className="brand" aria-label="YUE MING ECOSYSTEM 首页">
+        <Link to="/" className="brand" aria-label="月明 · 家庭教育指导老师">
           <Mark />
           <span className="brand-type">
-            <b>YUE MING</b>
-            <small>ECOSYSTEM</small>
+            <b>月明</b>
+            <small>家庭教育指导老师</small>
           </span>
         </Link>
 
         <nav className="desktop-nav" aria-label="主导航">
-          {PRIMARY_NAV.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={path === item.path ? "nav-link is-active" : "nav-link"}
-              aria-current={path === item.path ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {PRIMARY_NAV.map((item) => {
+            const current = `${path}${hash}` === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={current ? "nav-link is-active" : "nav-link"}
+                aria-current={current ? "location" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
-          <Link to="/cooperation" className="btn btn-primary btn-small header-cta">
-            了解合作
-          </Link>
           <button
             type="button"
             className="menu-toggle"
@@ -86,11 +86,11 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link to="/cooperation" className="mobile-nav-link mobile-nav-cta">
-            <span>了解合作</span>
+            <span>联系与合作</span>
             <span className="mobile-nav-en">COOPERATION</span>
           </Link>
           <a href={SITE.selfSpace} className="mobile-nav-link">
-            <span>Self Space</span>
+            <span>自我空间</span>
             <span className="mobile-nav-en">SELF SPACE ↗</span>
           </a>
         </nav>
@@ -105,32 +105,33 @@ export function SiteFooter() {
       <div className="shell footer-grid">
         <div className="footer-brand">
           <Mark />
-          <p className="footer-title">YUE MING ECOSYSTEM</p>
-          <p className="footer-line">从真实家庭出发，理解生命如何成长。</p>
+          <p className="footer-title">月明</p>
+          <p className="footer-line">西安 · 家庭教育指导老师 · 从真实家庭出发。</p>
         </div>
         <nav className="footer-nav" aria-label="页脚导航">
-          {NAV_ITEMS.map((item) => (
-            <Link key={item.path} to={item.path}>
-              {item.label}
-            </Link>
-          ))}
+          <Link to="/expert-and-research">我的研究与书稿</Link>
+          <Link to="/evidence">项目与进展</Link>
+          <Link to="/ecosystem">一张图看全</Link>
           <Link to="/cooperation">联系与合作</Link>
+          <Link to="/#jiaming">家明</Link>
+          <Link to="/#contact">联系我</Link>
         </nav>
         <div className="footer-meta">
           <p>
-            <span>作品集 · {SITE.version}</span>
-            <span>项目状态核对日期 {SITE.verifiedAt}</span>
+            这里是我的个人主页。三个空间各自独立，没有统一登录，也不共享数据或记忆。
           </p>
           <p>
             本站不加载统计脚本、追踪代码或外部字体；你填写的内容只留在本机，不会被收集或上传。
           </p>
           <p className="footer-links">
-            <a href={SITE.canonical}>作品集正式入口 ymai.me</a>
-            <a href={SITE.selfSpace}>Self Space 入口 ymai.me/gui</a>
+            <a href={SITE.canonical}>个人主页 ymai.me</a>
+            <a href={SITE.selfSpace}>自我空间 ymai.me/gui</a>
+            <a href="https://ymai.fun">用 AI 做件事 ymai.fun</a>
+            <a href="https://mingos.cn/">为什么做 MingOS</a>
             <a href={SITE.legacy}>旧入口 ymai.fun/ming</a>
             <a href={`mailto:${CONTACT.email}`}>邮箱 {CONTACT.email}</a>
           </p>
-          <p className="footer-small">© 2026 YUE MING ECOSYSTEM · 公开作品集</p>
+          <p className="footer-small">© 2026 月明 · 个人主页</p>
           <p className="footer-small">文字和图表为原创。欢迎注明出处后引用；用于商业或改编，请先和我联系并取得书面同意。</p>
         </div>
       </div>

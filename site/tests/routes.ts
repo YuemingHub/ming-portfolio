@@ -1,10 +1,10 @@
 export const ROUTES = [
   {
     path: "/",
-    title: "月明｜家庭生命成长 · YUE MING ECOSYSTEM",
-    h1: "月明｜家庭生命成长",
+    title: "月明｜家庭教育指导老师",
+    h1: "你好，我是月明。",
     canonical: "https://ymai.me/",
-    images: 1,
+    images: 2,
   },
   {
     path: "/ecosystem",

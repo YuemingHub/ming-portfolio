@@ -1,8 +1,10 @@
 import type { MapNode, MapZone, Project, Status, StatusMeta } from "./types";
 
 export const SITE = {
-  name: "YUE MING ECOSYSTEM",
-  title: "月明｜家庭生命成长",
+  name: "月明",
+  title: "月明｜家庭教育指导老师",
+  description:
+    "你好，我是月明，西安的家庭教育指导老师，也是一位爸爸。我常和家长一起，把家里刚刚发生的那几分钟重新走一遍：孩子说了什么，我们听成了什么，接下来能不能换一种回应。",
   version: "2026.12",
   verifiedAt: "逐项目见表",
   canonical: "https://ymai.me/",
@@ -10,6 +12,55 @@ export const SITE = {
   legacy: "https://ymai.fun/ming/",
   backup: "https://yueminghub.github.io/ming-portfolio/",
   note: "项目状态以每条记录标注的核对日期为准。没有标“公开页已确认”的能力，不当作已经上线。",
+};
+
+/* 两站片源各自只维护这一份映射（地址、封面、时长与字幕状态）。
+   本地候选期的视频文件放在 public/media-local/，不进版本库、不推远端。 */
+export type FilmId = "career" | "family";
+
+export type Film = {
+  id: FilmId;
+  title: string;
+  role: string;
+  src: string;
+  poster: string;
+  posterAlt: string;
+  width: number;
+  height: number;
+  durationLabel: string;
+  captions: string;
+  summary: string;
+};
+
+export const FILMS: Record<FilmId, Film> = {
+  career: {
+    id: "career",
+    title: "从真实家庭出发",
+    role: "事业片 · 横屏",
+    src: "/media-local/career-film.mp4",
+    poster: "/media-local/career-poster.jpg",
+    posterAlt: "《从真实家庭出发》片头画面：一家人围坐在桌边学习。",
+    width: 1920,
+    height: 1080,
+    durationLabel: "1 分 34 秒",
+    captions: "无独立字幕轨；关键句以画面内嵌字幕呈现（抽帧可见）。",
+    summary:
+      "片子从一家人围坐的真实场景开始，依次谈月明长期的家庭教育一线积累、知识整理、智能连接和真实应用。",
+  },
+  family: {
+    id: "family",
+    title: "Family Space 产品片",
+    role: "竖屏 · 家明",
+    src: "/media-local/family-film.mp4",
+    poster: "/media-local/family-poster.jpg",
+    posterAlt: "《Family Space 产品片》片头画面：父亲陪女儿画画。",
+    width: 1080,
+    height: 1920,
+    durationLabel: "3 分 36 秒",
+    captions: "没有独立字幕轨；抽检画面未见内嵌字幕，信息在应用界面和片头文案里。",
+    summary:
+      "片子从一位父亲陪女儿画画的日常开始，随后用 Family Space「今天」里的真实对话记录，展示一家人怎样把发生过的对话留下来、再回来接着聊。",
+  },
 };
 
 export const CONTACT = {
@@ -82,15 +133,15 @@ export const PROJECTS: Project[] = [
     name: "Family Space",
     en: "家庭空间 · ymai.love",
     audience: "家庭",
-    capability: "今天、我家、回望、我的四个生活入口；重要的事记得住，说错了也能改。",
+    capability: "公开页：开始和家明聊聊、看看怎么用；孩子的事可以慢慢说清楚，过一段时间回来还能接着聊。",
     status: "LIVE_VERIFIED",
     evidence: [
       { label: "ymai.love 公开页", kind: "public", href: "https://ymai.love" },
-      { label: "公开页文字：今天 / 我家 / 回望 / 我的", kind: "measurement" },
-      { label: "桌面端实拍截图", kind: "screenshot", href: "/media/ymai-love.png" },
+      { label: "公开页文字：「每一个家，都值得被慢慢理解」「开始和家明聊聊」", kind: "measurement" },
+      { label: "桌面端实拍截图（2026-12-23 重新核对）", kind: "screenshot", href: "/media/ymai-love.png" },
       { label: "部署对象与线上版本：已核对", kind: "private-doc" },
     ],
-    verified: "2026-11-02",
+    verified: "2026-12-23",
     limits: "登录后的家庭页面与真实家庭数据不在本站展示；企业微信入口这次没有核对线上是否可用。",
     publicUrl: "https://ymai.love",
     route: "/spaces#family",
@@ -362,7 +413,7 @@ export const MAP_NODES: MapNode[] = [
     audience: "家庭",
     problem: "家庭每天发生的事需要被保存、理解、纠正，并在需要时获得持续支持。",
     statuses: ["LIVE_VERIFIED"],
-    capabilities: ["今天 / 我家 / 回望 / 我的", "重要的事被记住", "理解错了可以纠正", "企业微信入口（代码已通过，线上这次没核对）"],
+    capabilities: ["公开页：开始和家明聊聊、看看怎么用", "重要的事被记住", "理解错了可以纠正", "企业微信入口（代码已通过，线上这次没核对）"],
     limits: "登录后的家庭页面和真实家庭数据，都不在本站展示。",
     links: [
       { label: "打开 ymai.love", href: "https://ymai.love" },

@@ -24,3 +24,6 @@ _local/
 .DS_Store
 .qoder-sites/
 .qoder-sites.json
+
+# Issue #190 本地候选视频（不进版本库、不推远端）
+site/public/media-local/
