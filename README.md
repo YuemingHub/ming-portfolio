@@ -18,7 +18,7 @@
 
 ## 页面
 
-- `/` 首页：体系主张、16 条项目记录、七种状态与体系图
+- `/` 首页：先认识月明、一次具体判断、来路与研究、家明、联系我；含事业片与 Family Space 片
 - `/ecosystem` 体系总览：5 个区、12 个节点、10 条关系
 - `/spaces` 三个空间：Family / Self / World 的公开入口与边界
 - `/institution` 机构服务：问题、工作面、七步闭环与服务形式
@@ -38,6 +38,12 @@ npm run build
 ```
 
 构建产物输出到 `site/dist/`，本仓库根目录保存的是可直接静态托管的构建结果。
+
+影片与媒体：
+
+- 两部影片的封面在 `site/public/media/films/`，随构建进入 `media/films/` 并入库。
+- 两部 MP4 作为发布输入放在本机 `site/media-src/films/`，**不进入 Git**；发布时复制到 release 的 `media/films/`。
+- 页面地址统一为 `/media/films/…`；缺失媒体返回 404，不回退成 SPA HTML。
 
 部署约束：
 

@@ -2,7 +2,7 @@
 
 本目录只放**可执行、可参数化**的验证脚本；真实服务器路径、账号、备份目录属于运维内部信息，不进入公开仓库。
 
-> 当前状态：`DEPLOYED / PUBLIC_RENDER_VERIFIED`（2026-12-13 v12）。作品集位于 `https://ymai.me/` 根路径；`/ming/*` 301 到根路径；Self Space 位于其构建原生的 `https://ymai.me/gui/`。本次公开渲染验证通过，不等于 MKI 已完成真实采用或 ShengLuo 当前版本已公开可用。本轮仅原子切换静态内容，nginx 配置未改，未 reload、未 restart。以下命令只用于已授权的发布。
+> 当前状态：`DEPLOYED / PUBLIC_RENDER_VERIFIED`（2026-12-23，release `20261223-issue190`，源提交 `cf070cb`）。作品集位于 `https://ymai.me/` 根路径；`/ming/*` 301 到根路径；Self Space 位于其构建原生的 `https://ymai.me/gui/`。本次发布记录见 [`../delivery/10-issue190-20261223.md`](../delivery/10-issue190-20261223.md)。本轮仅原子切换静态内容，nginx 配置未改，未 reload、未 restart。真人试读与真机仍未执行，不等于本人认可全部措辞。以下命令只用于已授权的发布。
 
 ## 1. 边界
 
@@ -35,12 +35,13 @@
 └── current -> releases/<RELEASE_ID>
 ```
 
-上传只取构建产物 6 项，不复制 `site/`、`archive/`、`README.md`、测试与交付文档。
+上传只取构建产物 6 项，不复制 `site/`、`archive/`、`README.md`、测试与交付文档。影片 MP4 不进入 Git，另从本机部署源复制到 release 的 `media/films/`。
 
 ```bash
 REL=<PORTFOLIO_PARENT>/releases/<RELEASE_ID>
-install -d -m 755 "$REL/ming"
+install -d -m 755 "$REL/ming/media/films"
 rsync -a index.html assets media favicon.svg og-card.png .nojekyll "$REL/ming/"
+rsync -a site/media-src/films/*.mp4 "$REL/ming/media/films/"
 find "$REL" -type d -exec chmod 755 {} +
 find "$REL" -type f -exec chmod 644 {} +
 ```
@@ -73,12 +74,10 @@ node deploy/verify-root.mjs pre --base https://ymai.me --out <BACKUP_DIR>/baseli
 
 ## 5. 上线
 
-1. 取固定提交的构建产物上传到新 release。
-2. 更新片段、移除 server 块里旧的 `location /`。
-3. `nginx -t`。
-4. 原子切换 `current`。
-5. `systemctl reload nginx`（不 restart）。
-6. 立即执行：
+1. 取固定提交的构建产物上传到新 release；影片 MP4 从本机部署源复制到 `media/films/`。
+2. 原子切换 `current`。内容发布不需要改 nginx，也不需要 reload / restart（2026-12-23 release 即此）。
+3. 只有配置本身变化时，才更新片段、`nginx -t` 并 `systemctl reload nginx`。
+4. 立即执行：
 
 ```bash
 node deploy/verify-root.mjs post --base https://ymai.me \
