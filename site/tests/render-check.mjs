@@ -15,6 +15,8 @@ for (let i = 2; i < process.argv.length; i += 2) {
 const BASE = (args.get("base") || "https://ymai.me").replace(/\/$/, "");
 const PREFIX = (args.has("prefix") ? args.get("prefix") : "").replace(/\/$/, "");
 const CANONICAL_BASE = (args.get("canonical-base") || BASE).replace(/\/$/, "");
+const HOME_TITLE = "月明｜家庭教育指导老师";
+const SUITE_TITLE = "YUE MING ECOSYSTEM";
 
 const routes = ["", "/ecosystem", "/spaces", "/institution", "/expert-and-research", "/agent-space", "/evidence", "/cooperation"];
 const findings = [];
@@ -54,7 +56,7 @@ try {
     check(
       `渲染 ${url}`,
       response?.status() === 200 &&
-        title.includes("YUE MING ECOSYSTEM") &&
+        title.includes(route === "" ? HOME_TITLE : SUITE_TITLE) &&
         h1.trim().length > 4 &&
         canonical === expectedCanonical &&
         brokenImages === 0 &&
