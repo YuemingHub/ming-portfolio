@@ -506,6 +506,29 @@
   aspect-ratio: 16 / 9;
 }
 
+/* 横屏封面底部有片头自带的深色落幅，播放按钮放在这里，
+   不压住画面里的标题。竖屏仍居中。 */
+.p-film-horizontal .p-film-play {
+  left: auto;
+  top: auto;
+  right: 16px;
+  bottom: 12px;
+  width: 48px;
+  height: 48px;
+  transform: none;
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .p-film-horizontal .p-film-play {
+    right: 10px;
+    bottom: 8px;
+    width: 44px;
+    height: 44px;
+    font-size: 13px;
+  }
+}
+
 .p-film-vertical .p-film-cover {
   aspect-ratio: 9 / 16;
 }
