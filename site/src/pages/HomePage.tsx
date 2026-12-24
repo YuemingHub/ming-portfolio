@@ -68,25 +68,25 @@ export function HomePage() {
             <h2 className="p-method-title">孩子每天都在画画，要不要报班？</h2>
           </div>
           <div className="p-dialog">
-            <p className="p-dialog-q">我想先问一句，他最近一次拿着画来找你，第一句话是什么？</p>
+            <p className="p-dialog-q">我想先问一句，她最近一次拿着画来找你，第一句话是什么？</p>
             <p className="p-dialog-quote">「妈妈，你猜这只小狗为什么坐在月亮上？」</p>
             <details className="p-dialog-details">
               <summary>我会怎么接这句话</summary>
               <div className="p-dialog-body">
-                <p>我会先把报名的事放一放，问他，「它是怎么上去的呀？」</p>
+                <p>我会先把报名的事放一放，问她，「它是怎么上去的呀？」</p>
                 <p>
-                  我们知道他画了画，还想和我们说点什么。他想学画，还是想讲故事，这一句话还看不出来。
+                  我们知道她画了画，还想和我们说点什么。她想学画，还是想讲故事，这一句话还看不出来。
                 </p>
                 <p>
-                  后来如果他说「我总画不好小狗跑起来的样子」，我会再问，「想自己再试试，还是一起找个人教教你？」
+                  后来如果她说「我总画不好小狗跑起来的样子」，我会再问，「想自己再试试，还是一起找个人教教你？」
                 </p>
               </div>
             </details>
             <p className="p-dialog-close">
-              同样是画画，孩子后来告诉我们的事，会改变我下一步怎么帮他。
+              同样是画画，孩子后来告诉我们的事，会改变我下一步怎么帮她。
             </p>
             <p className="p-dialog-side">
-              听清楚，不等于不报班；报不报，等他把想说的说完，再一起决定。
+              听清楚，不等于不报班；报不报，等她把想说的说完，再一起决定。
             </p>
           </div>
         </div>
@@ -106,7 +106,7 @@ export function HomePage() {
             <p className="p-lede p-origin-next">
               <span className="p-tag">接着上面的例子</span>
               后来我做家明，也因为一次谈话结束后，家里的日子还在继续。比如，上周我们在聊要不要报班，
-              这周才知道，他在给好朋友画一本故事书。要是只留下第一次的判断，我们就可能错过后来的他。
+              这周才知道，她在给好朋友画一本故事书。要是只留下第一次的判断，我们就可能错过后来的她。
             </p>
             <div className="p-research">
               <p>我把这些问题写进了《先看清，再伸手》。</p>
@@ -188,7 +188,7 @@ export function HomePage() {
           <figure className="p-flower">
             <blockquote>
               我希望一个孩子长大以后，懂得一朵花的生长规律，也知道它的价值。走在路边，依然愿意停下来。
-              仅仅因为，他觉得它好看。
+              仅仅因为，她觉得它好看。
             </blockquote>
           </figure>
         </div>

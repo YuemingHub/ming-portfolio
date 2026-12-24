@@ -36,7 +36,7 @@ export const FILMS: Record<FilmId, Film> = {
     title: "从真实家庭出发",
     src: "/media/films/career-film.mp4",
     poster: "/media/films/career-poster.jpg",
-    posterAlt: "《从真实家庭出发》片头画面：一家人围坐在桌边学习。",
+    posterAlt: "《从真实家庭出发》片中画面：夜色里亮着灯的树。",
     width: 1920,
     height: 1080,
     summary:
@@ -652,8 +652,8 @@ export const LRDF_SOURCES = [
 
 export const LRDF_LADDER = [
   { system: "生命承接", parent: "先接住", body: "先别让生命继续被耗；先看安全、身体和生活有没有乱掉。" },
-  { system: "能动恢复", parent: "再动起来", body: "孩子不动，不是一个「原因」，而是一个信号；先弄清卡在哪，再找到他愿意迈出的下一步。" },
-  { system: "生命成熟", parent: "学会长大", body: "恢复不是重新听话，而是把生活一点点交回他自己手里。" },
+  { system: "能动恢复", parent: "再动起来", body: "孩子不动，不是一个「原因」，而是一个信号；先弄清卡在哪，再找到她愿意迈出的下一步。" },
+  { system: "生命成熟", parent: "学会长大", body: "恢复不是重新听话，而是把生活一点点交回她自己手里。" },
 ];
 
 export const BOOK_ITEMS = [
