@@ -60,7 +60,7 @@ export function EcosystemPage() {
           <div className="next-grid">
             <ArrowLink to="/spaces">看三个空间</ArrowLink>
             <ArrowLink to="/institution">看机构服务</ArrowLink>
-            <ArrowLink to="/expert-and-research">看研究与书</ArrowLink>
+            <ArrowLink to="/expert-and-research">思想、专业与研究</ArrowLink>
             <ArrowLink to="/agent-space">看 Agent Space</ArrowLink>
             <ArrowLink to="/evidence">看每个节点的证据</ArrowLink>
           </div>

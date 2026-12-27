@@ -4,7 +4,7 @@ export const SITE = {
   name: "月明",
   title: "月明｜家庭教育指导老师",
   description:
-    "你好，我是月明，西安的家庭教育指导老师，也是一位爸爸。我常和家长一起，把家里刚刚发生的那几分钟重新走一遍：孩子说了什么，我们听成了什么，接下来能不能换一种回应。",
+    "你好，我是月明，西安的家庭教育指导老师，也是一位爸爸。我和父母一起梳理家里的难题，也提供青少年私人成长顾问服务，陪孩子从自己的兴趣出发，做一件想做的事。",
   version: "2026.12",
   verifiedAt: "逐项目见表",
   canonical: "https://ymai.me/",
@@ -464,7 +464,7 @@ export const MAP_NODES: MapNode[] = [
     statuses: ["VALIDATION"],
     capabilities: ["15 类场景库", "6 个启用 Agent + 1 个部分 + 2 个刻意不建", "6 类做法", "五项安全检查"],
     limits: "转介资源和最后一道质量检查还有未关闭的问题；同行能不能用还没验证；它不是自动咨询系统。",
-    links: [{ label: "看专业与研究", internal: "/expert-and-research#expert-os" }],
+    links: [{ label: "了解同行判断辅助", internal: "/expert-and-research#expert-os" }],
   },
   {
     id: "lrdf",

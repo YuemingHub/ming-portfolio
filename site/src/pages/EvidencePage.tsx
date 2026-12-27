@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLink, PageHeader, SectionHeading, StatusPill } from "@/components/Chrome";
 import { EVIDENCE_LAYERS, EVIDENCE_RULES, PROJECTS, STATUS_COUNTS, STATUS_META, STATUS_ORDER } from "@/site/content";
 import { assetUrl } from "@/site/base";
@@ -26,12 +26,21 @@ const LAYER_COUNTS = PROJECTS.reduce(
 
 type Filter = "ALL" | Status;
 
+// Keep each public fragment on the visible copy of the project as the layout changes.
+const cardLayout = window.matchMedia("(max-width: 900px)");
+
 function evidenceHref(href: string): string {
   return href.startsWith("/") ? assetUrl(href) : href;
 }
 
 export function EvidencePage() {
   const [filter, setFilter] = useState<Filter>("ALL");
+  const [cardsVisible, setCardsVisible] = useState(() => cardLayout.matches);
+  useEffect(() => {
+    const update = () => setCardsVisible(cardLayout.matches);
+    cardLayout.addEventListener("change", update);
+    return () => cardLayout.removeEventListener("change", update);
+  }, []);
   const visible = filter === "ALL" ? PROJECTS : PROJECTS.filter((project) => project.status === filter);
 
   return (
@@ -143,7 +152,7 @@ export function EvidencePage() {
               </thead>
               <tbody>
                 {visible.map((project) => (
-                  <tr key={project.id} id={`project-${project.id}`}>
+                  <tr key={project.id} id={cardsVisible ? undefined : `project-${project.id}`}>
                     <th scope="row">
                       <span className="evidence-name">{project.name}</span>
                       {project.en && <small>{project.en}</small>}
@@ -177,7 +186,7 @@ export function EvidencePage() {
 
           <div className="evidence-cards">
             {visible.map((project) => (
-              <article className="evidence-card" key={project.id}>
+              <article className="evidence-card" key={project.id} id={cardsVisible ? `project-${project.id}` : undefined}>
                 <div className="evidence-card-head">
                   <div>
                     <h3>{project.name}</h3>

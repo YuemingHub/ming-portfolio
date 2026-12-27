@@ -19,6 +19,7 @@ export function SiteHeader() {
   const { path, hash } = useLocation();
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const currentPath = path === "/" ? `/${hash || "#story"}` : path;
 
   useEffect(() => {
     setOpen(false);
@@ -42,7 +43,7 @@ export function SiteHeader() {
 
         <nav className="desktop-nav" aria-label="主导航">
           {PRIMARY_NAV.map((item) => {
-            const current = `${path}${hash}` === item.path;
+            const current = currentPath === item.path;
             return (
               <Link
                 key={item.path}
@@ -79,7 +80,9 @@ export function SiteHeader() {
             <Link
               key={item.path}
               to={item.path}
-              className={path === item.path ? "mobile-nav-link is-active" : "mobile-nav-link"}
+              className={currentPath === item.path ? "mobile-nav-link is-active" : "mobile-nav-link"}
+              aria-current={currentPath === item.path ? "location" : undefined}
+              onClick={() => setOpen(false)}
             >
               <span>{item.label}</span>
               <span className="mobile-nav-en">{item.en}</span>
@@ -109,10 +112,11 @@ export function SiteFooter() {
           <p className="footer-line">西安 · 家庭教育指导老师 · 从真实家庭出发。</p>
         </div>
         <nav className="footer-nav" aria-label="页脚导航">
-          <Link to="/expert-and-research">我的研究与书稿</Link>
+          <Link to="/expert-and-research">思想、专业与研究</Link>
           <Link to="/evidence">项目与进展</Link>
           <Link to="/ecosystem">一张图看全</Link>
           <Link to="/cooperation">联系与合作</Link>
+          <Link to="/#growth">成长顾问</Link>
           <Link to="/#jiaming">家明</Link>
           <Link to="/#contact">联系我</Link>
         </nav>

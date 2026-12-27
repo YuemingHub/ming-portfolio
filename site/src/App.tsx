@@ -35,8 +35,8 @@ const ROUTES: Record<string, { title: string; description: string; element: () =
     element: () => <InstitutionPage />,
   },
   "/expert-and-research": {
-    title: "专业与研究",
-    description: "Yueming Expert OS 处于验证中；LRDF、家长读本与 Family Reality Lab 属于研究资产，不是已证实结论或已发布产品。",
+    title: "思想、专业与研究",
+    description: "月明谈爱与规则、家庭教育实践，以及从真实生活里长出的研究问题和书稿《先看清，再伸手》。",
     element: () => <ExpertResearchPage />,
   },
   "/agent-space": {
@@ -93,9 +93,10 @@ export default function App() {
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
-      return;
+      if (!hash) return;
+    } else {
+      setAnnouncement(document.title);
     }
-    setAnnouncement(document.title);
     const frame = window.requestAnimationFrame(() => {
       if (hash) {
         const target = document.getElementById(hash.slice(1));
