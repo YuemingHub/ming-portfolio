@@ -93,9 +93,10 @@ export default function App() {
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
-      return;
+      if (!hash) return;
+    } else {
+      setAnnouncement(document.title);
     }
-    setAnnouncement(document.title);
     const frame = window.requestAnimationFrame(() => {
       if (hash) {
         const target = document.getElementById(hash.slice(1));

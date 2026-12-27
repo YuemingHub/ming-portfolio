@@ -321,6 +321,131 @@
   color: var(--ink-faint);
 }
 
+/* 一对一成长顾问 */
+
+.p-growth {
+  background: linear-gradient(120deg, #e5ede2, var(--paper) 78%);
+  border-bottom: 1px solid var(--rule);
+}
+
+.p-growth-grid {
+  display: grid;
+  gap: 28px clamp(36px, 5vw, 78px);
+  align-items: start;
+}
+
+.p-growth-intro h2 {
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.4;
+}
+
+.p-growth-intro .p-lede {
+  margin-top: 16px;
+}
+
+.p-growth-intro summary {
+  color: var(--p-green-deep);
+}
+
+.p-growth-sample {
+  padding: clamp(22px, 3.2vw, 44px);
+  background: var(--paper-3);
+  border-top: 3px solid var(--p-green);
+  box-shadow: 0 12px 32px rgba(23, 22, 17, 0.06);
+}
+
+.p-growth-sample .p-kicker {
+  margin-bottom: 6px;
+}
+
+.p-project-choices {
+  display: flex;
+  gap: clamp(12px, 2vw, 28px);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+}
+
+.p-project-choices button {
+  min-height: 44px;
+  padding: 0 2px;
+  margin-bottom: -1px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.p-project-choices button:hover,
+.p-project-choices button[aria-pressed="true"] {
+  color: var(--p-green-deep);
+  border-color: currentColor;
+}
+
+.p-project-choices button[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.p-project-story {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.9;
+}
+
+.p-project-quote {
+  margin: 20px 0 14px;
+  color: var(--p-green-deep);
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.65;
+}
+
+.p-project-story h3 {
+  margin: 22px 0 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.p-growth-contact .p-actions {
+  margin: 0 0 8px;
+}
+
+.p-growth-contact .p-copy-status:empty {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .p-hero .p-actions {
+    gap: 8px 12px;
+  }
+
+  .p-hero .p-actions .btn {
+    width: auto;
+    padding-inline: 10px;
+  }
+
+  .p-growth-contact .p-btn-small {
+    width: auto;
+    min-height: 44px;
+  }
+
+  .p-growth-contact .p-actions {
+    row-gap: 6px;
+  }
+}
+
+@media (min-width: 960px) {
+  .p-growth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  .p-growth-sample {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
 /* 03 · 交代来路 */
 
 .p-origin-grid {

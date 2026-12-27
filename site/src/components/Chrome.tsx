@@ -79,7 +79,9 @@ export function SiteHeader() {
             <Link
               key={item.path}
               to={item.path}
-              className={path === item.path ? "mobile-nav-link is-active" : "mobile-nav-link"}
+              className={`${path}${hash}` === item.path ? "mobile-nav-link is-active" : "mobile-nav-link"}
+              aria-current={`${path}${hash}` === item.path ? "location" : undefined}
+              onClick={() => setOpen(false)}
             >
               <span>{item.label}</span>
               <span className="mobile-nav-en">{item.en}</span>
@@ -113,6 +115,7 @@ export function SiteFooter() {
           <Link to="/evidence">项目与进展</Link>
           <Link to="/ecosystem">一张图看全</Link>
           <Link to="/cooperation">联系与合作</Link>
+          <Link to="/#growth">成长顾问</Link>
           <Link to="/#jiaming">家明</Link>
           <Link to="/#contact">联系我</Link>
         </nav>
