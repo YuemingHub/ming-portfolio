@@ -1,72 +1,69 @@
-import { ArrowLink, PageHeader, SectionHeading, StatusPill } from "@/components/Chrome";
+import { ArrowLink } from "@/components/Chrome";
+import { useLocation } from "@/site/router";
 
 const RESEARCH = [
-  {
-    label: "同行判断辅助",
-    name: "Yueming Expert OS",
-    status: "VALIDATION" as const,
-    body: "把专业判断整理成能检查、能修改的辅助。它辅助同行，不替代专业责任；换案例是否稳定、同行能否独立上手，仍有未关闭问题。",
-    to: "/evidence#project-expert-os",
-    link: "看证据与未关闭问题",
-  },
-  {
-    label: "理论研究",
-    name: "LRDF",
-    status: "RESEARCH" as const,
-    body: "从真实家庭案例里提炼「接住 → 恢复 → 成熟」的家庭支持方法；是持续研究中的框架，不是已经证实的结论。",
-    to: "/evidence#project-lrdf",
-    link: "看研究状态",
-  },
-  {
-    label: "书稿",
-    name: "《先看清，再伸手》家长读本",
-    status: "RESEARCH" as const,
-    body: "把 LRDF 写成家长读得懂的一本书：四部十一章及结语。现在是作者审阅稿，未出版；作者终审与独立专业审查未完成。",
-    to: "/evidence#project-book",
-    link: "看书稿进度",
-  },
-  {
-    label: "现实观察",
-    name: "Family Reality Lab",
-    status: "RESEARCH" as const,
-    body: "真实家庭问题怎么变成可以研究的材料：家长原话、分类、后续反馈。原始家庭资料不公开，也不把观察当作效果证明。",
-    to: "/evidence#project-reality-lab",
-    link: "看观察记录",
-  },
+  { id: "lrdf", name: "LRDF 生命恢复与发展体系", note: "研究中", project: "lrdf" },
+  { id: "book", name: "《先看清，再伸手》家长读本", note: "书稿未出版", project: "book" },
+  { id: "lab", name: "Family Reality Lab", note: "家庭观察", project: "reality-lab" },
+  { id: "expert-os", name: "Yueming Expert OS", note: "同行辅助工具验证中", project: "expert-os" },
 ];
 
 export function ExpertResearchPage() {
-  return (
-    <>
-      <PageHeader
-        kicker="EXPERTISE & RESEARCH · 研究与书"
-        title={<>专业判断需要依据，<br />也需要允许修正。</>}
-        lede="专家经验、研究中的框架、未出版的书，是三件不同的事；这里分开写，不把还在验证的东西说成已经成立。"
-      />
+  const { hash } = useLocation();
+  const showResearch = RESEARCH.some((item) => hash === `#${item.id}`);
 
-      <section className="section">
-        <div className="shell">
-          <SectionHeading
-            index="01"
-            kicker="WHAT IS HERE"
-            title={<>四件事，四种进度。</>}
-          />
-          <div className="research-grid">
-            {RESEARCH.map((item) => (
-              <article className="research-card" key={item.name}>
-                <p className="research-label">{item.label}</p>
-                <h2>{item.name}</h2>
-                <StatusPill status={item.status} compact />
-                <p>{item.body}</p>
-                <ArrowLink to={item.to}>{item.link}</ArrowLink>
-              </article>
-            ))}
+  return (
+    <div className="shell perspective">
+      <header className="perspective-intro">
+        <p className="perspective-byline">月明 · 家庭教育指导老师</p>
+        <h1>思想、专业与研究</h1>
+        <p className="perspective-quote">
+          我们希望每一个生命都有机会以自己的方式度过属于自己的一生。
+        </p>
+      </header>
+
+      <div className="perspective-topics" key={hash}>
+        <details name="perspective">
+          <summary>
+            <span>我的思想</span>爱与规则，怎样放在一起？
+          </summary>
+          <div className="perspective-answer">
+            <p>想象一个晚上，孩子还想玩一会儿，爸爸已经累了，明早一家人又都得早起。</p>
+            <p>如果是我，我想先听听她为什么舍不得停，也告诉她我累了。我们可以一起商量几点收尾、没玩完的怎么办，明天再看这个约定合不合适。</p>
+            <p>在我看来，爱让我们愿意听见彼此。规则让我们想一起过的日子，有了具体的样子。</p>
           </div>
-          <p className="research-foot">
-            这些是研究、审阅稿和验证中的方法，不是已证实结论，也不是已出版作品；详细日期和限制在证据页。
-          </p>
-        </div>
-      </section>
-    </>
+        </details>
+        <details name="perspective">
+          <summary>
+            <span>我的专业</span>我怎样陪一个家庭做决定？
+          </summary>
+          <div className="perspective-answer">
+            <p>2016 年，我开始教孩子怎么学习。2021 年，我走进家庭教育一线。家访和长期陪伴让我养成一个习惯，先请家长讲讲当时发生的那几分钟。</p>
+            <p>比如，孩子每天画画，要不要报班？我会先问，她最近一次拿着画来找你，说了什么？</p>
+            <blockquote>「妈妈，你猜这只小狗为什么坐在月亮上？」</blockquote>
+            <p>我会先听她讲完。也许她在给朋友编故事，也许她正为画不好小狗跑起来的样子发愁。听清她想做什么，再一起决定要不要请人教她。</p>
+            <ArrowLink to="/#growth">看看一对一陪伴</ArrowLink>
+          </div>
+        </details>
+        <details name="perspective" open={showResearch}>
+          <summary>
+            <span>我的研究</span>哪些问题还值得追下去？
+          </summary>
+          <div className="perspective-answer">
+            <p>同样是孩子自己动笔，有时候她只是在配合大人，有时候她心里已经有了一个想完成的故事。我们怎么分辨？换个情境，原来的判断还站得住吗？</p>
+            <p>我把这些问题带回家庭实践，也写进研究和书稿。下面可以分别查看进展和局限。</p>
+            <ul className="reading-list">
+              {RESEARCH.map((item) => (
+                <li key={item.id} id={item.id}>
+                  <ArrowLink to={`/evidence#project-${item.project}`}>
+                    <span>{item.name}<small>{item.note}</small></span>
+                  </ArrowLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
   );
 }

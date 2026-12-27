@@ -7,7 +7,7 @@ test("成长顾问 · 从首页进入、切换示例、了解服务并联系", a
   const section = page.getByRole("region", { name: "青少年私人成长顾问" });
   await expect(section).toBeInViewport();
   await expect(section.getByRole("button", { pressed: true })).toHaveText("画故事书");
-  await expect(section).toContainText("小狗已经到月亮上");
+  await expect(section).toContainText("小狗到了月亮上");
   for (const [button, text] of [["做小游戏", "她定规则"], ["探索生活", "排队人数"]]) {
     await section.getByRole("button", { name: button }).click();
     await expect(section.getByRole("button", { pressed: true })).toHaveText(button);

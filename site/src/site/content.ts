@@ -464,7 +464,7 @@ export const MAP_NODES: MapNode[] = [
     statuses: ["VALIDATION"],
     capabilities: ["15 类场景库", "6 个启用 Agent + 1 个部分 + 2 个刻意不建", "6 类做法", "五项安全检查"],
     limits: "转介资源和最后一道质量检查还有未关闭的问题；同行能不能用还没验证；它不是自动咨询系统。",
-    links: [{ label: "看专业与研究", internal: "/expert-and-research#expert-os" }],
+    links: [{ label: "了解同行判断辅助", internal: "/expert-and-research#expert-os" }],
   },
   {
     id: "lrdf",

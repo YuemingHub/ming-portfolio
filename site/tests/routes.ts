@@ -29,8 +29,8 @@ export const ROUTES = [
   },
   {
     path: "/expert-and-research",
-    title: "专业与研究 · YUE MING ECOSYSTEM",
-    h1: "专业判断需要依据，也需要允许修正。",
+    title: "思想、专业与研究 · YUE MING ECOSYSTEM",
+    h1: "思想、专业与研究",
     canonical: "https://ymai.me/expert-and-research",
     images: 0,
   },

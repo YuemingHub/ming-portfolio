@@ -194,70 +194,6 @@
   padding: clamp(64px, 8vw, 112px) 0;
 }
 
-/* 02 · 让访客经历一次判断 */
-
-.p-method {
-  background: var(--dark);
-  color: var(--paper);
-}
-
-.p-method .p-kicker {
-  color: var(--p-green-soft);
-}
-
-.p-method .p-note {
-  color: rgba(244, 241, 232, 0.68);
-}
-
-.p-method-grid {
-  display: grid;
-  gap: clamp(30px, 4.5vw, 64px);
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .p-method-grid {
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  }
-}
-
-.p-method-head {
-  min-width: 0;
-}
-
-.p-method-title {
-  max-width: 18em;
-  font-size: clamp(26px, 3vw, 40px);
-  line-height: 1.45;
-  color: var(--paper);
-}
-
-.p-dialog {
-  min-width: 0;
-  padding: clamp(24px, 3vw, 42px);
-  background: var(--paper-3);
-  color: var(--ink);
-  border-left: 3px solid var(--p-green);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
-}
-
-.p-dialog-q {
-  max-width: 30em;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--rule);
-  font-size: clamp(17px, 1.8vw, 21px);
-  line-height: 1.8;
-}
-
-.p-dialog-quote {
-  max-width: 30em;
-  margin: 22px 0 8px;
-  font-family: var(--serif);
-  font-size: clamp(19px, 2.2vw, 26px);
-  line-height: 1.8;
-  color: var(--p-green-deep);
-}
-
 .p-dialog-details {
   margin-top: 18px;
   border-top: 1px solid var(--rule);
@@ -305,25 +241,10 @@
   color: var(--ink-soft);
 }
 
-.p-dialog-close {
-  margin-top: 22px;
-  max-width: 32em;
-  font-size: 15.5px;
-  line-height: 1.9;
-  color: var(--ink);
-}
-
-.p-dialog-side {
-  margin-top: 10px;
-  max-width: 32em;
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--ink-faint);
-}
-
 /* 一对一成长顾问 */
 
 .p-growth {
+  border-top: 1px solid var(--rule);
   background: linear-gradient(120deg, #e5ede2, var(--paper) 78%);
   border-bottom: 1px solid var(--rule);
 }
@@ -446,60 +367,7 @@
   }
 }
 
-/* 03 · 交代来路 */
-
-.p-origin-grid {
-  display: grid;
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .p-origin-grid {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  }
-
-  .p-origin-head {
-    position: sticky;
-    top: calc(var(--header-h) + 32px);
-  }
-}
-
-.p-origin-head h2 {
-  max-width: 14em;
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1.5;
-}
-
-.p-origin-next {
-  margin-top: 26px;
-}
-
-.p-tag {
-  display: inline-block;
-  margin-right: 10px;
-  padding: 2px 8px;
-  border: 1px solid var(--rule-strong);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--p-green-deep);
-  vertical-align: middle;
-}
-
-.p-research {
-  margin-top: 34px;
-  padding-top: 26px;
-  border-top: 1px solid var(--rule);
-}
-
-.p-research > p:first-child {
-  font-family: var(--serif);
-  font-size: clamp(18px, 1.8vw, 23px);
-  line-height: 1.8;
-  max-width: 30em;
-}
-
-/* 04 · 家明 */
+/* 家明 */
 
 .p-jiaming {
   background: var(--paper-2);
@@ -557,7 +425,7 @@
   }
 }
 
-/* 05 · 联系 */
+/* 联系 */
 
 .p-contact-head h2 {
   max-width: 14em;
@@ -772,9 +640,5 @@
   .p-lede,
   .p-hero-lede {
     font-size: 16.5px;
-  }
-
-  .p-dialog {
-    padding: 20px 18px;
   }
 }
