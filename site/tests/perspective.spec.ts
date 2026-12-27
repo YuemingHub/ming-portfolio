@@ -28,3 +28,13 @@ test("旧的研究链接直达相应项目", async ({ page }) => {
     await expect(page.locator("details[open]")).toHaveCount(1);
   }
 });
+
+test("手机点开书稿时直接定位到可见的项目卡片", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ming/expert-and-research#book");
+  await page.locator("#book a").click();
+  await expect(page.locator(".evidence-card#project-book h3")).toBeInViewport();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator("#project-book")).toHaveCount(1);
+  await expect(page.locator("tr#project-book")).toBeVisible();
+});

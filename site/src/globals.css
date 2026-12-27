@@ -3761,6 +3761,11 @@ body.menu-open {
   color: var(--ink-faint);
 }
 
+.evidence-table tr[id],
+.evidence-card[id] {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
 .evidence-table-wrap {
   border: 1px solid var(--rule);
   overflow-x: auto;
