@@ -4,7 +4,7 @@ export const ROUTES = [
     title: "月明｜家庭教育指导老师",
     h1: "你好，我是月明。",
     canonical: "https://ymai.me/",
-    images: 2,
+    images: 1,
   },
   {
     path: "/ecosystem",

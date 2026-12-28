@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@/site/router";
 import { NAV_ITEMS, PRIMARY_NAV } from "@/site/nav";
 import { CONTACT, SITE, STATUS_META } from "@/site/content";
@@ -19,6 +19,8 @@ export function SiteHeader() {
   const { path, hash } = useLocation();
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpen(false);
@@ -28,6 +30,50 @@ export function SiteHeader() {
     document.body.classList.toggle("menu-open", open);
     return () => document.body.classList.remove("menu-open");
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const drawer = drawerRef.current;
+    const firstLink = drawer?.querySelector<HTMLElement>("a[href]");
+    firstLink?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusables = [
+        toggleRef.current,
+        ...(drawer ? [...drawer.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")] : []),
+      ].filter((el): el is HTMLElement => Boolean(el));
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (event.shiftKey && (active === first || !active || !focusables.includes(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1181px)");
+    const handleChange = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    handleChange();
+    desktop.addEventListener("change", handleChange);
+    return () => desktop.removeEventListener("change", handleChange);
+  }, []);
 
   return (
     <header className="site-header">
@@ -59,6 +105,7 @@ export function SiteHeader() {
         <div className="header-actions">
           <button
             type="button"
+            ref={toggleRef}
             className="menu-toggle"
             aria-expanded={open}
             aria-controls={menuId}
@@ -73,7 +120,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id={menuId} className={open ? "mobile-nav is-open" : "mobile-nav"} hidden={!open}>
+      <div id={menuId} ref={drawerRef} className={open ? "mobile-nav is-open" : "mobile-nav"} hidden={!open}>
         <nav aria-label="移动端主导航">
           {NAV_ITEMS.map((item) => (
             <Link
