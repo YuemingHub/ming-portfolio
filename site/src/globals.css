@@ -663,6 +663,24 @@ body.menu-open {
   background: rgba(244, 241, 232, 0.16);
 }
 
+.footer-icp {
+  padding-top: 14px;
+}
+
+.footer-icp a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 241, 232, 0.35);
+  text-underline-offset: 3px;
+}
+
+.footer-icp a:hover {
+  color: var(--paper);
+  text-decoration-color: currentColor;
+}
+
 .footer-small {
   padding-top: 20px;
   font-size: 10px;
@@ -4965,6 +4983,14 @@ body.menu-open {
   .footer-links a {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-icp {
+    padding-top: 4px;
+  }
+
+  .footer-icp a {
     min-height: 44px;
   }
 

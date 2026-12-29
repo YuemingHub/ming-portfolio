@@ -36,7 +36,7 @@ export const FILMS: Record<FilmId, Film> = {
     title: "从真实家庭出发",
     src: "/media/films/career-film.mp4",
     poster: "/media/films/career-poster.jpg",
-    posterAlt: "《从真实家庭出发》片中画面：夜色里亮着灯的树。",
+    posterAlt: "《从真实家庭出发》片头标题画面：一家三口围坐在木桌前，左侧是「月明生命成长」「事业宣传片」「从真实家庭出发」与说明文字。",
     width: 1920,
     height: 1080,
     summary:

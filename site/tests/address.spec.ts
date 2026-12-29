@@ -27,7 +27,13 @@ test("地址、OG、JSON-LD 与旧入口引用", async ({ page }) => {
       text: a.textContent?.trim() ?? "",
       href: a.getAttribute("href") ?? "",
     }));
-    return { canonical, ogUrl, ogImage, jsonLd, footerLinks };
+    const footerIcp = [...document.querySelectorAll(".footer-icp a")].map((a) => ({
+      text: a.textContent?.trim() ?? "",
+      href: a.getAttribute("href") ?? "",
+      target: a.getAttribute("target") ?? "",
+      rel: a.getAttribute("rel") ?? "",
+    }));
+    return { canonical, ogUrl, ogImage, jsonLd, footerLinks, footerIcp };
   });
 
   expect(meta.canonical).toBe("https://ymai.me/");
@@ -38,6 +44,14 @@ test("地址、OG、JSON-LD 与旧入口引用", async ({ page }) => {
   expect(meta.footerLinks.some((link) => link.href === "https://ymai.me/")).toBeTruthy();
   expect(meta.footerLinks.some((link) => link.href === "https://ymai.me/gui/")).toBeTruthy();
   expect(meta.footerLinks.some((link) => link.href === "https://ymai.fun/ming/")).toBeTruthy();
+  expect(meta.footerIcp).toEqual([
+    {
+      text: "陕ICP备2026014869号-2",
+      href: "https://beian.miit.gov.cn/",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
+  ]);
 
   const readme = readRepoFile("README.md");
   expect(readme).toContain("https://ymai.me/");

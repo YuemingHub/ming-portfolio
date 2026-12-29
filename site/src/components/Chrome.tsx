@@ -178,6 +178,11 @@ export function SiteFooter() {
             <a href={SITE.legacy}>旧入口 ymai.fun/ming</a>
             <a href={`mailto:${CONTACT.email}`}>邮箱 {CONTACT.email}</a>
           </p>
+          <p className="footer-icp">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+              陕ICP备2026014869号-2
+            </a>
+          </p>
           <p className="footer-small">© 2026 月明 · 个人主页</p>
           <p className="footer-small">文字和图表为原创。欢迎注明出处后引用；用于商业或改编，请先和我联系并取得书面同意。</p>
         </div>
