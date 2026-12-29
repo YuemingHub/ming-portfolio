@@ -102,3 +102,40 @@ test("旅程 5 · 技术评估者：核对 MKI 与 ShengLuo 的接入边界", as
     "https://github.com/YuemingHub/dsh-shengluo",
   );
 });
+
+test("首页来路区 · 家明三段定稿文案与标签", async ({ page }) => {
+  await page.goto("/ming/", { waitUntil: "networkidle" });
+  const block = page.locator("#origin .p-origin-jiaming");
+  await expect(block).toBeVisible();
+  const data = await block.evaluate((el) => {
+    const paragraphs = [...el.children]
+      .filter((child) => child.tagName === "P")
+      .map((p) => {
+        const clone = p.cloneNode(true) as HTMLElement;
+        const tag = clone.querySelector(".p-tag")?.textContent?.trim() ?? "";
+        clone.querySelector(".p-tag")?.remove();
+        return { text: (clone.textContent ?? "").trim(), tag };
+      });
+    const tag = el.querySelector(".p-tag.p-ai-tag");
+    return {
+      paragraphs,
+      tagText: tag?.textContent?.trim() ?? "",
+      tagVisible: tag ? !!(tag as HTMLElement).offsetWidth : false,
+      oldCopyPresent: /也因为一次谈话结束后|家里的日子还在继续|只留下第一次的判断|一个家庭 AI 助手/.test(el.textContent ?? ""),
+    };
+  });
+  expect(data.tagText).toBe("家明 · AI 助手");
+  expect(data.tagVisible).toBe(true);
+  expect(data.oldCopyPresent).toBe(false);
+  expect(data.paragraphs).toEqual([
+    { text: "这也是我后来做家明的原因。", tag: "家明 · AI 助手" },
+    {
+      text: "一次谈话总有结束的时候，但一个家庭的生活还在继续。上周，孩子兴致勃勃地给我们看她画的画，我们想着要不要给她报个画画班。过了几天才发现，她其实更享受想画的时候就画一会儿，画完又去做别的事情。",
+      tag: "",
+    },
+    {
+      text: "如果我们急着把一次喜欢变成一项培养计划，反而可能错过孩子原本简单的快乐，把兴趣变成了任务。",
+      tag: "",
+    },
+  ]);
+});

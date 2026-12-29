@@ -334,14 +334,17 @@
   min-width: 0;
 }
 
-.p-home .p-origin-copy > p {
+.p-home .p-origin-copy > p,
+.p-home .p-origin-jiaming > p {
   max-width: 36em;
   font-size: 16.5px;
   line-height: 1.85;
   color: var(--ink);
 }
 
-.p-home .p-origin-copy > p + p {
+.p-home .p-origin-copy > p + p,
+.p-home .p-origin-copy > p + .p-origin-jiaming,
+.p-home .p-origin-jiaming > p + p {
   margin-top: 18px;
 }
 
