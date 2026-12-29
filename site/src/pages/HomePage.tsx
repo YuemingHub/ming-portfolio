@@ -137,7 +137,7 @@ export function HomePage() {
         <div className="shell">
           <div className="p-section-head">
             <h2>成长不是把孩子变听话。</h2>
-            <p className="p-lede">先保住安全与尊重，再谈责任感、自主性，和一个人慢慢长成的样子。</p>
+            <p className="p-lede">先守住安全与尊重，再谈责任感、自主，还有一个人慢慢长大的样子。</p>
           </div>
           <ul className="p-values">
             <li>
@@ -150,7 +150,7 @@ export function HomePage() {
             </li>
             <li>
               <h3>责任与自主</h3>
-              <p>从孩子做得到的小事开始，练习选择、行动和复盘，让自主慢慢长出来。</p>
+              <p>从孩子做得到的小事开始，练习自己选、自己去做，做完再回头看看，慢慢学会自己做主。</p>
             </li>
           </ul>
         </div>
@@ -169,9 +169,7 @@ export function HomePage() {
               <summary>我会怎么接这句话</summary>
               <div className="p-dialog-body">
                 <p>我会先把报名的事放一放，问她，「它是怎么上去的呀？」</p>
-                <p>
-                  我们知道她画了画，还想和我们说点什么。她想学画，还是想讲故事，这一句话还看不出来。
-                </p>
+                <p>她画了画，还想和我们说点什么。至于是想学画，还是想讲故事，光凭这一句话还看不出来。</p>
                 <p>
                   后来如果她说「我总画不好小狗跑起来的样子」，我会再问，「想自己再试试，还是一起找个人教教你？」
                 </p>
@@ -190,8 +188,8 @@ export function HomePage() {
       <section className="p-section p-work" id="work">
         <div className="shell">
           <div className="p-section-head">
-            <h2>我正在做的专业工作。</h2>
-            <p className="p-lede">研究还在修订。下面写的，是它们此刻真实的状态和边界。</p>
+            <h2>我正在做的几件事。</h2>
+            <p className="p-lede">研究还在修订。下面写的是它们现在真实的进度，以及哪些还不能保证。</p>
           </div>
           <ol className="p-work-list">
             <li className="p-work-item">
@@ -217,7 +215,7 @@ export function HomePage() {
                   <span className="p-tag">行业实践标准</span>
                 </div>
                 <p className="p-work-body">
-                  SSS 提出的家庭教育行业实践标准，有供家长阅读的《怎样挑选家庭教育服务》，也有供同行阅读的实践版。
+                  SSS 提出的家庭教育行业实践标准，分两个版本：给家长看的《怎样挑选家庭教育服务》，和给同行看的实践版。
                 </p>
                 <details className="p-inline-details">
                   <summary>看它写了什么</summary>
@@ -227,10 +225,10 @@ export function HomePage() {
                       费用与记录怎么处理，再决定要不要开始。
                     </p>
                     <p>
-                      同行版把服务要求、专业边界和培训安排写清楚；其中的案例是脱敏复合案例，不作为效果证明。
+                      同行版写清了服务要求、专业边界和培训安排；里面的案例是去掉个人信息、综合几个案例写成的，不用来证明效果。
                     </p>
                     <p>
-                      SSS 是行业实践标准，不是国家职业资格，也不替代医疗、心理评估或治疗、学校评估和儿童保护等专业职责。
+                      SSS 是行业实践标准，不是国家职业资格，也不能代替医疗、心理评估或治疗、学校评估、儿童保护这些专业职责。
                     </p>
                   </div>
                 </details>
@@ -287,7 +285,7 @@ export function HomePage() {
               <p className="p-support-lede">
                 陪一个家，把难说的事说清楚。面向父母和家庭。
               </p>
-              <p className="p-support-keywords">理解孩子 · 澄清事实 · 试一个动作 · 约定回看</p>
+              <p className="p-support-keywords">理解孩子 · 理清事实 · 先试一件小事 · 约好什么时候再看看</p>
               <p className="p-support-mode">先看眼前发生了什么，再一起决定下一步。</p>
               <details className="p-support-details">
                 <summary>了解家庭成长支持</summary>
@@ -296,13 +294,13 @@ export function HomePage() {
                     面向父母和家庭。不是替你管孩子，而是和你一起，理解孩子正在经历什么，把家里反复发生的事看清楚。
                   </p>
                   <ul className="p-support-list">
-                    <li>把一个反复发生的生活情境说清楚；</li>
-                    <li>分开事实、家人的解释和仍然不知道的部分；</li>
-                    <li>找到一个家庭实际做得到的动作；</li>
-                    <li>过一段时间回看变化、成本和下一步。</li>
+                    <li>把家里反复发生的一件具体事说清楚；</li>
+                    <li>分清事实、家人的解释，还有仍然不知道的部分；</li>
+                    <li>找到一件家里实际做得到的事；</li>
+                    <li>过一段时间，再一起看看有什么变化、付出了什么、下一步怎么做。</li>
                   </ul>
                   <p>
-                    支持方式会随生活变化调整；如果某个安排对家里太累，可以改一件做得到的事。
+                    怎么支持，可以跟着家里的情况调整；如果某个安排让家里太累，就换成一件做得到的事。
                   </p>
                   <p className="p-boundary">
                     家庭教育支持不替代医疗诊断、心理治疗、学校评估或儿童保护服务。
@@ -317,7 +315,7 @@ export function HomePage() {
                 <span className="p-tag">方向 · 可沟通</span>
               </div>
               <p className="p-support-lede">
-                借助 AI 与真实实践，陪伴青少年发现兴趣、发展能力、逐步走向自主。
+                借助 AI 和真实做事的机会，陪青少年找到兴趣、练出能力，慢慢学会自己做主。
               </p>
               <p className="p-support-keywords">兴趣探索 · AI 实践 · 作品创造 · 自主学习</p>
               <p className="p-support-mode">西安线下 / 线上</p>
@@ -325,16 +323,16 @@ export function HomePage() {
                 <summary>了解青少年成长支持</summary>
                 <div className="p-support-body">
                   <p>
-                    面向青少年本人，以真人支持为核心。AI 是工具，不是独立的青少年 AI 账号，也不是自动监护。
+                    面对的是青少年本人，主要是真人在支持。AI 只是工具，不是给孩子单独开的 AI 账号，也不会自动替家长看管孩子。
                   </p>
                   <dl className="p-youth-paths">
                     <div>
                       <dt>兴趣探索</dt>
-                      <dd>先看他愿意长期投入什么，再一起找真实试做的机会。</dd>
+                      <dd>先看他对什么愿意长久花心思，再一起找真正能试一试的机会。</dd>
                     </div>
                     <div>
                       <dt>AI 实践</dt>
-                      <dd>学怎么用 AI 做事：提问、判断、核验、修改，也承担结果。</dd>
+                      <dd>学怎么用 AI 做事：提问、判断、核对、修改，也自己承担结果。</dd>
                     </div>
                     <div>
                       <dt>作品创造</dt>
@@ -343,13 +341,12 @@ export function HomePage() {
                     <div>
                       <dt>自主学习</dt>
                       <dd>
-                        在真实学习任务里找卡点、拆任务，把想法变成下一步行动，练习复盘，并学会为自己的选择承担责任。
+                        在真实的学习任务里，找到卡在哪里，把大任务拆成小步，把想法变成下一步能做的事，做完再回头看看，也学着为自己的选择负责。
                       </dd>
                     </div>
                   </dl>
                   <p>
-                    方式：可以西安本地见面，也可以线上。先了解青少年本人的意愿、准备度和家里的情况，再一起定目标。
-                    西安线下见面的场地、陪同与安全安排，会先与监护人和青少年本人确认。
+                    方式：可以在西安见面，也可以线上。先了解青少年本人愿不愿意、准备得怎么样，以及家里的情况，再一起定目标。西安线下见面的场地、陪同和安全安排，会先和监护人、青少年本人确认。
                   </p>
                   <p className="p-boundary">
                     涉及未成年人，需要监护人知情，也需要青少年本人愿意。不替青少年或家长单方面定目标，
@@ -364,8 +361,7 @@ export function HomePage() {
               <strong>边界：</strong>两类成长支持都不替代医疗诊断、心理治疗、学校评估或儿童保护服务。
             </p>
             <p>
-              遇到暴力、可能伤害自己或他人、明显健康变化或儿童安全疑虑，请先停止原来的教育计划，
-              及时联系 110 / 120 或当地正规医院的心理或精神卫生服务。
+              如果遇到暴力、有人可能伤害自己或别人、健康上出现明显变化，或者你担心孩子的安全，请先停下原来的教育计划，及时联系 110 / 120 或当地正规医院的心理、精神卫生服务。
             </p>
             <p>
               真实支持的核心是人；AI 是工具，不替人做判断、行动或承担责任。涉及未成年人，需要监护人知情，
@@ -384,11 +380,10 @@ export function HomePage() {
                 <span className="p-tag p-ai-tag">家明 · AI</span>
               </div>
               <p className="p-lede">
-                家明是家庭空间里的 AI 助手，不是真人顾问，也不是月明本人。它是独立的产品入口，不属于上面的真人服务。
+                家明是家庭空间里的 AI 助手，不是真人顾问，也不是月明本人。它有单独的入口，不属于上面的真人服务。
               </p>
               <p>
-                如果你想先把家里的一件小事说清楚，可以跟家明聊聊。它陪你把来路、当前路和未来路分开看；
-                它也会记错，家长可以直接纠正，怎么做由家里人自己决定。
+                如果你想先把家里的一件小事说清楚，可以跟家明聊聊。它陪你把来路、当前路和未来路分开看——也就是事情怎么走到今天、现在怎么看、下一步有哪些可能；它也会记错，家长可以直接纠正，怎么做由家里人自己决定。
               </p>
               <p className="p-note">
                 家明不做诊断，不替代医疗或紧急救助。遇到紧急情况，请先联系 110 / 120 或当地正规医院的心理或精神卫生服务。
@@ -421,7 +416,7 @@ export function HomePage() {
                   <span className="p-demo-step">01 · 来路</span>
                   <div className="p-demo-node-copy">
                     <strong>发生过什么</strong>
-                    <span>把事情的来龙去脉放回原位。</span>
+                    <span>把事情从头到尾理清楚。</span>
                   </div>
                 </div>
                 <DemoArrow />
@@ -429,7 +424,7 @@ export function HomePage() {
                   <span className="p-demo-step">02 · 当前路</span>
                   <div className="p-demo-node-copy">
                     <strong>现在怎么看</strong>
-                    <span>分清已经知道的、还不知道的和推测的。</span>
+                    <span>分清哪些已经知道、哪些还不知道、哪些只是推测。</span>
                   </div>
                 </div>
                 <DemoArrow />
@@ -445,12 +440,12 @@ export function HomePage() {
                   <span className="p-demo-step">04 · 由家人做主</span>
                   <div className="p-demo-node-copy">
                     <strong>家长可以纠正</strong>
-                    <span>说错了可以直接改，做不做、什么时候做，由家里人定。</span>
+                    <span>它说错了可以直接改；做不做、什么时候做，由家里人定。</span>
                   </div>
                 </div>
               </div>
               <p className="p-demo-foot">
-                这只是静态功能示意，不是软件截图，也不是真实家庭记录；图里没有可操作的对话框。
+                这只是一张示意图，不是软件截图，也不是真实的家庭记录；图里没有可以点的对话框。
               </p>
             </figure>
           </div>
@@ -481,7 +476,7 @@ export function HomePage() {
                 </li>
                 <li>
                   <h3>用 AI 做件事 · ymai.fun</h3>
-                  <p>按「你想做什么事」找入口，零基础也能上手；默认工具、第一步和限制都写清楚。</p>
+                  <p>按「你想做什么事」选入口，零基础也能上手；每个入口先用什么工具、第一步做什么、有什么限制，都写清楚。</p>
                   <a className="p-text-link" href="https://ymai.fun" target="_blank" rel="noopener noreferrer">
                     打开 ymai.fun <Arrow external />
                   </a>
@@ -518,10 +513,9 @@ export function HomePage() {
               </div>
             </article>
             <article className="p-contact-card">
-              <h3>我想合作</h3>
+              <h3>合作与交流</h3>
               <p>
-                带来一段去掉个人信息的家长提问，我们可以一起看，哪些是事实，哪些是猜测，
-                再试写一版老师能用的回复。
+                你可以带一段去掉个人信息的家长提问来，我们一起看哪些是事实、哪些是猜测，再试着写一版老师能直接用的回复。
               </p>
               <p className="p-note">也欢迎其他教育、家庭和技术方向的合作。</p>
               <div className="p-actions">
