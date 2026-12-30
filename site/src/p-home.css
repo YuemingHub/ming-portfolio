@@ -177,7 +177,7 @@
 
 .p-home .p-hero {
   position: relative;
-  padding: clamp(24px, 4.4vw, 68px) 0 clamp(32px, 5vw, 88px);
+  padding: clamp(22px, 4.4vw, 64px) 0 clamp(24px, 4vw, 56px);
   background:
     radial-gradient(820px 360px at 92% -10%, rgba(47, 107, 79, 0.1), transparent 65%),
     linear-gradient(180deg, #f6f3ea 0%, var(--paper) 100%);
@@ -228,7 +228,7 @@
 }
 
 .p-home .p-hero .p-actions {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .p-home .p-entries {
@@ -237,7 +237,7 @@
   gap: 10px 12px;
   width: 100%;
   max-width: 980px;
-  margin-top: clamp(22px, 3vw, 36px);
+  margin-top: clamp(16px, 2.6vw, 28px);
 }
 
 .p-home .p-entry {
@@ -288,12 +288,12 @@
 /* 通用段落节奏 */
 
 .p-home .p-section {
-  padding: clamp(52px, 7vw, 96px) 0;
+  padding: clamp(26px, 4vw, 64px) 0;
 }
 
 .p-home .p-section-head {
   max-width: 50em;
-  margin-bottom: clamp(24px, 3.2vw, 42px);
+  margin-bottom: clamp(16px, 2.2vw, 30px);
 }
 
 .p-home .p-section-head h2 {
@@ -308,7 +308,7 @@
 
 .p-home .p-origin-grid {
   display: grid;
-  gap: clamp(24px, 4vw, 64px);
+  gap: clamp(18px, 3vw, 48px);
   align-items: start;
 }
 
@@ -323,7 +323,7 @@
 }
 
 .p-home .p-origin-lede {
-  margin-top: 16px;
+  margin-top: 12px;
   max-width: 25em;
   font-size: 17px;
   line-height: 1.8;
@@ -355,8 +355,8 @@
 }
 
 .p-home .p-research {
-  margin-top: 30px;
-  padding-top: 24px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid var(--rule);
 }
 
@@ -396,12 +396,12 @@
 .p-home .p-values {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
+  gap: clamp(12px, 2vw, 20px);
 }
 
 .p-home .p-values li {
   min-width: 0;
-  padding: clamp(18px, 2.2vw, 26px);
+  padding: clamp(14px, 2vw, 22px);
   background: var(--paper-3);
   border: 1px solid var(--rule);
   border-top: 3px solid var(--p-green);
@@ -413,7 +413,7 @@
 }
 
 .p-home .p-values p {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 16.5px;
   line-height: 1.8;
   color: var(--ink-soft);
@@ -428,7 +428,7 @@
 
 .p-home .p-method-grid {
   display: grid;
-  gap: clamp(28px, 4.5vw, 64px);
+  gap: clamp(20px, 3.4vw, 48px);
   align-items: start;
 }
 
@@ -444,7 +444,7 @@
 }
 
 .p-home .p-method-lede {
-  margin-top: 16px;
+  margin-top: 12px;
   max-width: 26em;
   font-size: 16.5px;
   line-height: 1.8;
@@ -453,7 +453,7 @@
 
 .p-home .p-dialog {
   min-width: 0;
-  padding: clamp(22px, 3vw, 42px);
+  padding: clamp(20px, 2.6vw, 34px);
   background: var(--paper-3);
   color: var(--ink);
   border-left: 3px solid var(--p-green);
@@ -462,7 +462,7 @@
 
 .p-home .p-dialog-q {
   max-width: 30em;
-  padding-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
   font-size: clamp(17px, 1.8vw, 21px);
   line-height: 1.75;
@@ -470,7 +470,7 @@
 
 .p-home .p-dialog-quote {
   max-width: 30em;
-  margin: 20px 0 6px;
+  margin: 14px 0 4px;
   font-family: var(--serif);
   font-size: clamp(19px, 2.2vw, 26px);
   line-height: 1.75;
@@ -478,7 +478,7 @@
 }
 
 .p-home .p-dialog-details {
-  margin-top: 16px;
+  margin-top: 10px;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
@@ -490,8 +490,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
-  padding: 12px 0;
+  min-height: 48px;
+  padding: 8px 0;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
@@ -544,7 +544,7 @@
 }
 
 .p-home .p-dialog-side {
-  margin-top: 10px;
+  margin-top: 8px;
   max-width: 34em;
   font-size: 16px;
   line-height: 1.75;
@@ -567,7 +567,7 @@
   display: grid;
   grid-template-columns: 58px minmax(0, 1fr);
   gap: clamp(10px, 2.4vw, 32px);
-  padding: clamp(24px, 3vw, 36px) 0;
+  padding: clamp(12px, 2vw, 28px) 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -597,7 +597,7 @@
 }
 
 .p-home .p-work-body {
-  margin-top: 12px;
+  margin-top: 8px;
   max-width: 44em;
   font-size: 16.5px;
   line-height: 1.8;
@@ -609,11 +609,11 @@
 }
 
 .p-home .p-work-main > .p-text-link {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .p-home .p-inline-details {
-  margin-top: 12px;
+  margin-top: 8px;
   max-width: 46em;
   border-top: 1px solid var(--rule);
 }
@@ -635,7 +635,7 @@
 .p-home .p-support-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 28px);
+  gap: clamp(12px, 2vw, 24px);
   align-items: stretch;
 }
 
@@ -643,7 +643,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(20px, 2.6vw, 32px);
+  padding: clamp(14px, 2.2vw, 26px);
   background: var(--paper-3);
   border: 1px solid #c9c2ae;
   border-top: 3px solid var(--p-green);
@@ -662,14 +662,14 @@
 }
 
 .p-home .p-support-lede {
-  margin-top: 14px;
+  margin-top: 10px;
   font-size: 17px;
   line-height: 1.8;
   color: var(--ink);
 }
 
 .p-home .p-support-keywords {
-  margin-top: 10px;
+  margin-top: 6px;
   font-size: 16px;
   line-height: 1.7;
   font-weight: 600;
@@ -678,7 +678,7 @@
 
 .p-home .p-support-mode {
   margin-top: 4px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink-soft);
@@ -763,8 +763,8 @@
 }
 
 .p-home .p-support-safety {
-  margin-top: clamp(20px, 2.4vw, 28px);
-  padding: 18px 20px;
+  margin-top: clamp(16px, 2vw, 22px);
+  padding: 14px 18px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
 }
@@ -793,7 +793,7 @@
 .p-home .p-family {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 48px);
+  gap: clamp(14px, 2.4vw, 36px);
   align-items: stretch;
 }
 
@@ -814,7 +814,7 @@
 
 .p-home .p-family-copy > p {
   max-width: 36em;
-  margin-top: 16px;
+  margin-top: 10px;
   font-size: 16.5px;
   line-height: 1.8;
   color: var(--ink);
@@ -837,7 +837,7 @@
   flex-direction: column;
   min-width: 0;
   margin: 0;
-  padding: clamp(18px, 2.4vw, 28px);
+  padding: clamp(16px, 2vw, 22px);
   background: var(--p-green-deep);
   border: 1px solid #1b4030;
   color: var(--paper);
@@ -856,7 +856,7 @@
 }
 
 .p-home .p-demo-caption {
-  margin-top: 14px;
+  margin-top: 0;
   max-width: 24em;
   font-family: var(--serif);
   font-size: clamp(19px, 2vw, 25px);
@@ -868,14 +868,14 @@
 .p-home .p-demo-flow {
   display: flex;
   flex-direction: column;
-  margin-top: 16px;
+  margin-top: 10px;
 }
 
 .p-home .p-demo-node {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 3px;
-  padding: 11px 14px;
+  padding: 8px 12px;
   background: rgba(15, 34, 24, 0.34);
   border: 1px solid rgba(168, 203, 180, 0.42);
 }
@@ -918,27 +918,27 @@
   display: block;
   width: 16px;
   height: 24px;
-  margin: 3px auto;
+  margin: 1px auto;
   color: var(--p-green-soft);
 }
 
 .p-home .p-demo-foot {
-  margin-top: 14px;
+  margin-top: 8px;
   font-size: 14px;
   line-height: 1.65;
   color: rgba(244, 241, 232, 0.84);
 }
 
 .p-home .p-building {
-  margin-top: clamp(52px, 6.5vw, 92px);
-  padding-top: clamp(30px, 4vw, 48px);
+  margin-top: clamp(26px, 4vw, 52px);
+  padding-top: clamp(20px, 2.6vw, 30px);
   border-top: 1px solid var(--rule-strong);
 }
 
 .p-home .p-building-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 44px);
+  gap: clamp(16px, 2.6vw, 36px);
   align-items: start;
 }
 
@@ -951,7 +951,7 @@
 }
 
 .p-home .p-building-links li {
-  padding: 16px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -965,7 +965,7 @@
 }
 
 .p-home .p-building-links p {
-  margin-top: 6px;
+  margin-top: 4px;
   max-width: 34em;
   font-size: 16px;
   line-height: 1.75;
@@ -973,7 +973,7 @@
 }
 
 .p-home .p-building-links .p-text-link {
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 @media (min-width: 720px) {
@@ -981,7 +981,7 @@
     grid-template-columns: 126px minmax(0, 1fr);
     gap: 12px;
     align-items: baseline;
-    padding: 12px 16px;
+    padding: 8px 14px;
   }
 }
 
@@ -1002,22 +1002,22 @@
 }
 
 .p-home .p-contact-head .p-lede {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .p-home .p-contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: clamp(18px, 2.6vw, 30px);
-  margin-top: clamp(26px, 3.4vw, 42px);
+  gap: clamp(12px, 2vw, 22px);
+  margin-top: clamp(18px, 2.6vw, 32px);
 }
 
 .p-home .p-contact-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
-  padding: clamp(22px, 2.6vw, 34px);
+  padding: clamp(16px, 2.2vw, 28px);
   background: var(--paper-3);
   border: 1px solid var(--rule-strong);
 }
@@ -1041,12 +1041,12 @@
 
 .p-home .p-contact-card .p-actions {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 12px;
 }
 
 .p-home .p-flower {
-  margin-top: clamp(40px, 5vw, 72px);
-  padding-top: clamp(24px, 3vw, 36px);
+  margin-top: clamp(24px, 3vw, 44px);
+  padding-top: clamp(16px, 2vw, 24px);
   border-top: 1px solid var(--rule);
 }
 
@@ -1201,7 +1201,7 @@
   }
 
   .p-home .p-support-mode {
-    margin-bottom: 16px;
+    margin-bottom: 8px;
   }
 }
 
@@ -1221,11 +1221,11 @@
   }
 
   .p-home .p-dialog {
-    padding: 20px 18px;
+    padding: 16px;
   }
 
   .p-home .p-support-safety {
-    padding: 16px;
+    padding: 12px 14px;
   }
 }
 
@@ -1244,11 +1244,11 @@
   }
 
   .p-home .p-hero .p-actions {
-    margin-top: 16px;
+    margin-top: 12px;
   }
 
   .p-home .p-actions {
-    margin-top: 20px;
+    margin-top: 18px;
   }
 
   .p-home .p-btn-primary,
@@ -1257,8 +1257,8 @@
   }
 
   .p-home .p-entry {
-    padding: 12px 36px 12px 12px;
-    min-height: 72px;
+    padding: 10px 36px 10px 12px;
+    min-height: 64px;
   }
 
   .p-home .p-entry-arrow {
@@ -1267,11 +1267,11 @@
   }
 
   .p-home .p-support-safety {
-    padding: 14px;
+    padding: 12px 14px;
   }
 
   .p-home .p-demo {
-    padding: 18px 14px;
+    padding: 14px 12px;
   }
 
   .p-home .p-film-horizontal .p-film-play {

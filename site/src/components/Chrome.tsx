@@ -165,10 +165,7 @@ export function SiteFooter() {
         </nav>
         <div className="footer-meta">
           <p>
-            这里是我的个人主页。三个空间各自独立，没有统一登录，也不共享数据或记忆。
-          </p>
-          <p>
-            本站不放统计或追踪工具，也不用外部字体；你在页面上填写的内容只留在你自己的设备里，不会被收集或上传。
+            本站不放统计或追踪工具，也不用外部字体；你填写的内容只留在自己的设备里，不会被收集或上传。
           </p>
           <p className="footer-links">
             <a href={SITE.canonical}>个人主页 ymai.me</a>
